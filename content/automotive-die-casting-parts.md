@@ -100,9 +100,11 @@ Acceptance criteria, inspection coverage and report format are agreed before pro
 
 ## Supplier Qualification and RFQ Inputs
 
-Quality-system certificates, applicable scope and supporting project documents should be verified during supplier qualification.
+An initial review can begin with the drawing and application information that is
+available. The following items improve the first assessment but do not all need
+to be final before a project discussion starts.
 
-For an automotive RFQ, include:
+### Information the Buyer Should Prepare
 
 - 3D model and 2D drawing with GD&T.
 - Alloy and material condition.
@@ -110,6 +112,44 @@ For an automotive RFQ, include:
 - Critical walls, structures, sealing faces and machining features.
 - Surface-finishing and assembly requirements.
 - Inspection, traceability and documentation requirements.
+- Applicable customer specifications, drawing revisions and project milestones.
+- Prototype, sample, validation and production-stage expectations where known.
+
+### Evidence Buyers May Request from a Supplier
+
+During supplier qualification, buyers may request and review the evidence
+applicable to the proposed project, including:
+
+- Current quality-system certification and the exact holder, site and scope.
+- Manufacturing process documentation for the proposed route.
+- Inspection plans, first-article or sample-inspection records.
+- Material specifications and applicable material documentation.
+- Process-validation evidence for critical features.
+- Traceability, record-retention and retrieval arrangements.
+- Engineering-change and approval procedures.
+- Customer-specific quality documentation and PPAP/APQP deliverables where
+  required by the buyer's program.
+
+The required evidence and AlumCasting's applicable scope must be confirmed
+during project review. A link to the
+[automotive supplier-qualification review](/iatf-16949-high-tolerance-automotive-cnc-machining-supplier/)
+provides questions for checking certificate and quality-document scope.
+
+### Project Approval Gates
+
+A typical program review progresses through several distinct decisions:
+
+1. Initial drawing, application and component-function review.
+2. Casting and machining manufacturability assessment.
+3. Commercial scope, volumes, responsibilities and assumptions alignment.
+4. Sample definition, dimensional inspection and required validation.
+5. Quality-documentation, traceability and change-control review.
+6. Production approval against the customer-approved drawing and requirements.
+
+Actual approval criteria, submission level and production stage depend on the
+buyer's specifications and program. For cast-and-machined features, review the
+[automotive CNC qualification guidance](/high-tolerance-automotive-cnc-machining/)
+alongside the casting requirements.
 
 Related capabilities:
 
@@ -118,6 +158,8 @@ Related capabilities:
 - [Precision CNC machining](/precision-cnc-machining/)
 - [Porosity control and X-ray inspection](/porosity-control-x-ray-inspection-castings/)
 - [Manufacturing capabilities](/manufacturing-capabilities/)
+- [Manufacturing service and project workflow](/services/)
+- [Submit an automotive project for engineering review](/contact/)
 
 ## Technical FAQ: Automotive Die Casting
 

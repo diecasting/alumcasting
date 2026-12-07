@@ -111,6 +111,46 @@ For EV and industrial motor housings, a supplier review should connect the quota
 
 The answers should identify assumptions and exclusions. A general motor-housing supplier claim without a drawing-specific route is not enough to support an OEM or EV qualification decision.
 
+## Buyer Inputs and Supplier Evidence
+
+The buyer's design package and the supplier evidence needed for evaluation are
+separate parts of the qualification decision.
+
+| Buyer input | Evidence or decision to clarify during review |
+|---|---|
+| Housing drawing, CAD model and drawing revision | Casting and machining scope based on the exact model revision |
+| Motor application, operating environment and load/vibration conditions | Manufacturing and validation risks tied to the application |
+| Stator, rotor, bearing-seat and end-shield interfaces | Bore, datum, machining and inspection strategy |
+| Alloy, material condition and thermal requirements | Material-selection basis and process assumptions |
+| Cooling-jacket, airflow or thermal-management requirements | How relevant casting and machining features are planned and validated |
+| Mounting, fastener and assembly interfaces | Fixture, machining and inspection plan for critical interfaces |
+| Sealing faces, pressure/leak criteria and test method | Sealing and leakage test procedure and applicable records |
+| Surface treatment, corrosion and masked-area requirements | Finishing specification, source and qualification scope |
+| Prototype and production quantities | Tooling, sampling and production-stage assumptions |
+| Inspection, documentation and traceability requirements | Methods, sampling, records and approval responsibilities |
+
+Where required, buyers may also request material and process documentation,
+dimensional and CNC inspection records, surface-treatment documentation, sample
+validation, sealing/leakage test results, quality records and traceability
+arrangements for the proposed project.
+
+## Motor Housing Qualification Gates
+
+1. Application, operating-condition and motor-interface review.
+2. Housing geometry, draft, wall-section and manufacturability review.
+3. Casting route, tooling and CNC machining scope alignment.
+4. Bearing, sealing, mounting and other critical-interface review.
+5. Surface-treatment, corrosion and leakage-test requirement clarification.
+6. Sample validation and inspection-plan agreement.
+7. Production-readiness and customer-approval review.
+
+These gates identify what must be agreed; they do not establish thermal, sealing,
+dimensional or production performance before the specific design and validation
+plan are approved. Review the
+[automotive and motor-housing CNC guidance](/high-tolerance-automotive-cnc-machining/)
+for machining interfaces, and the
+[manufacturing service workflow](/services/) for coordination responsibilities.
+
 ## Motor Housing RFQ Requirements
 
 Provide the following for a project review:
@@ -131,6 +171,8 @@ Related capabilities:
 - [Precision CNC machining](/precision-cnc-machining/)
 - [Porosity control and X-ray inspection](/porosity-control-x-ray-inspection-castings/)
 - [Cooling plates for electric vehicles](/liquid-cooled-aluminum-cooling-plates-for-electric-vehicles/)
+- [Automotive die casting qualification overview](/automotive-die-casting-parts/)
+- [Submit a motor housing project for engineering review](/contact/)
 
 ## Motor Housing FAQ
 
