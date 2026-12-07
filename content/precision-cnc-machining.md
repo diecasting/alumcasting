@@ -66,6 +66,23 @@ The machining review begins with the drawing and the intended manufacturing rout
 
 This review identifies questions to resolve before tooling or production. [Explore die casting tooling](/die-casting-tooling/).
 
+### Casting Drawing vs. Machining Drawing
+
+The review is clearer when the buyer distinguishes the near-net casting
+information from the finished-component requirements:
+
+- The casting drawing or model should show the intended near-net geometry,
+  machining allowance and any cast-only features.
+- The machining drawing should identify final datums, tolerances, threads, bores,
+  sealing faces, surface finishes and other finished requirements.
+- If only a 3D model or a single drawing is available, identify which dimensions
+  are still provisional and which requirements must be confirmed.
+
+This distinction helps separate casting feasibility, fixture planning and
+finished-feature capability from a generic machining request. The
+[manufacturing service overview](/services/) shows how machining fits into the
+wider project workflow.
+
 ## Machining After Die Casting
 
 A cast-and-machined component benefits from a coordinated process plan. The casting design should define the correct allowance and stable datums, while the machining plan should avoid unstable clamping, thin-wall distortion and inaccessible features.
@@ -153,6 +170,7 @@ After machining, the component may require deburring, cleaning, conversion coati
 A complete RFQ helps distinguish technical feasibility from quoted assumptions:
 
 - 3D model and 2D drawing with GD&T
+- Source drawings or models for the casting and the finished machined component
 - Material or casting condition
 - Expected annual volume and launch stages
 - Critical dimensions, datums and functional features

@@ -49,6 +49,22 @@ Use this page when evaluating:
 - How changes and assumptions are documented
 - How RFQ scope moves into production planning
 
+## Choose the Right Starting Point
+
+The first review should start from the buyer's real decision, not from a generic
+service list.
+
+| Current project question | Recommended next step |
+|---|---|
+| The component concept exists, but the casting route is undecided | [Review aluminum die casting](/aluminum-die-casting/) or [magnesium die casting](/magnesium-die-casting-services/) |
+| The part is selected, but draft, gating, die concept or trial scope needs evaluation | [Review die casting tooling and DFM](/die-casting-tooling/) |
+| A casting already exists or a near-net part requires finished machining features | [Review CNC post-machining](/precision-cnc-machining/) |
+| The buyer needs to understand drawing inputs and how a project is coordinated | [Prepare the project brief](/contact/) |
+| The project is open between die casting, gravity or sand casting | Review the [gravity die casting](/gravity-die-casting-manufacturer/) and [sand casting](/sand-casting-services/) routes before requesting a process-specific review |
+
+More than one step may apply. The engineering review should clarify sequence,
+supplier responsibilities and any inputs still missing.
+
 ## Engineering and DFM Support
 
 The early review can cover:
@@ -102,6 +118,10 @@ CNC machining may be required for mounting faces, bores, threads, sealing featur
 - Inspection methods and documentation
 
 [Review CNC machining services](/precision-cnc-machining/).
+
+When machining depends on casting datums, allowance or tooling, review the
+[die casting tooling requirements](/die-casting-tooling/) with the finished
+machining drawing before production scope is confirmed.
 
 ## Finishing and Inspection Coordination
 

@@ -36,18 +36,31 @@ Share your component drawing, expected volume and critical requirements so the p
 
 ## What to Include in Your RFQ
 
-A useful first review normally includes:
+The list below is a preparation guide, not a set of mandatory form fields. Send
+what is available and identify the questions that are still open.
 
-- 3D model and 2D drawing with GD&T where available
-- Exact alloy and governing material standard
-- Expected annual volume and initial order quantity
-- Component function and operating environment
-- Critical walls, machined features and sealing areas
-- Surface finish, coating or plating requirements
-- Inspection, documentation or customer-standard requirements
-- Target sample and production timing
+| Most useful for a first review | Helpful if available now |
+|---|---|
+| 2D drawing and 3D CAD model, including critical dimensions or GD&T where available | Component dimensions, approximate weight and material condition |
+| Aluminum or magnesium alloy, or the material requirements the part must meet | Governing material standard, specification or approved equivalent |
+| Estimated annual or batch quantity | Initial order quantity and expected production stages |
+| Required process, tooling and post-casting machining scope | Surface finish, coating, plating or other finishing requirements |
+| Critical dimensions, sealing areas and inspection requirements | Applicable customer standards, documentation and approval requirements |
+| Any known project timing or sample requirements | Target sample and production-timing assumptions |
 
-An incomplete package can still be used for an initial discussion. Missing requirements are identified before tooling, production scope or a final quotation is confirmed.
+An incomplete package can still support an initial engineering discussion.
+Missing requirements are identified before tooling, production scope or a final
+quotation is confirmed. For a drawing or large file, use the direct email route
+below and include the same company name or project reference used for the form.
+
+## Choose the Next Review Step
+
+| Project question | Useful destination |
+|---|---|
+| Is the part suitable for aluminum or magnesium die casting? | [Review die casting process and project inputs](/aluminum-die-casting/) |
+| How should DFM, mold design and trials be assessed? | [Review die casting tooling](/die-casting-tooling/) |
+| How will casting datums, allowance and finished features be machined? | [Review precision CNC machining](/precision-cnc-machining/) |
+| Which activity happens first and who coordinates it? | [Review the manufacturing service workflow](/services/) |
 
 ## Process and Material Information
 

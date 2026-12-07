@@ -71,6 +71,26 @@ The pre-tooling review normally considers:
 
 [Review thin-wall design and tooling considerations](/thin-wall-die-casting-tooling/) when local wall sections or long flow paths are critical.
 
+## How Much Detail Is Needed Before DFM?
+
+The tooling review can begin before every production decision is final. Use the
+available information to expose the questions that matter most.
+
+| Useful first input | Can be clarified during engineering review |
+|---|---|
+| 2D drawing and 3D CAD model, or the best available concept model | Final drawing tolerances, GD&T and unfinished dimensions |
+| Target aluminum or magnesium alloy, if known | Material condition, specification and process assumptions |
+| Part dimensions and approximate weight, if available | Machine and die-envelope confirmation |
+| Expected annual volume and launch stages | Tooling maintenance, spare-part and production-stage planning |
+| Critical functional features, sealing areas and machining needs | Casting allowance, datum and post-casting machining strategy |
+| Surface, inspection and project-documentation requirements | Trial scope, acceptance method and required report format |
+
+Engineering evaluation depends on the specific part design and project
+requirements. An early RFQ does not establish that a particular die feature,
+tool-life result, cycle time or DFM outcome is achievable. The
+[manufacturing service overview](/services/) explains how tooling links to
+casting, CNC machining and inspection.
+
 ## Mold Design and Manufacturing
 
 The die concept connects the casting and machine requirements:
@@ -141,7 +161,10 @@ Provide:
 - Trial scope and documentation
 - Tool-maintenance and spare-part expectations
 
-Incomplete RFQs can still be reviewed. Missing inputs are identified before a tooling scope or production commitment is confirmed.
+Where post-casting machining is involved, review the
+[precision CNC machining inputs](/precision-cnc-machining/) together with the
+tooling request. Incomplete RFQs can still be reviewed; missing inputs are
+identified before a tooling scope or production commitment is confirmed.
 
 ## Frequently Asked Questions About Die Casting Tooling
 
