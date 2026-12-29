@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "en-US" }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page Not Found | AlumCasting</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="{{ "css/main.css" | absURL }}">
+    <link rel="icon" href="{{ "images/alumcasting-mark.svg" | absURL }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ "images/alumcasting-mark.svg" | absURL }}">
+    <style>
+      .page--error-404 { background: var(--color-light-section, #f1f5fa); }
+      .not-found-page {
+        padding-block: clamp(3.5rem, 8vw, 7rem);
+        background: var(--color-light-section, #f1f5fa);
+      }
+      .not-found-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
+        gap: clamp(2.5rem, 7vw, 6.5rem);
+        align-items: center;
+      }
+      .not-found-copy { position: relative; }
+      .not-found-code {
+        display: block;
+        margin-bottom: -.24em;
+        color: rgba(11, 34, 57, .1);
+        font-family: var(--font-display, "Segoe UI", system-ui, sans-serif);
+        font-size: clamp(6.5rem, 16vw, 12rem);
+        font-weight: 800;
+        line-height: .78;
+        letter-spacing: -.055em;
+      }
+      .not-found-eyebrow {
+        margin: 0 0 .7rem;
+        color: var(--color-secondary, #145a96);
+        font-family: var(--font-display, "Segoe UI", system-ui, sans-serif);
+        font-size: .79rem;
+        font-weight: 800;
+        letter-spacing: .095em;
+        text-transform: uppercase;
+      }
+      .not-found-copy h1 {
+        max-width: 14ch;
+        margin: 0 0 1rem;
+        color: var(--color-primary-darker, #071425);
+        font-size: clamp(2.35rem, 4.8vw, 4rem);
+        line-height: 1.03;
+      }
+      .not-found-text {
+        max-width: 58ch;
+        margin: 0 0 1.8rem;
+        color: var(--color-text-muted, #64748b);
+        font-size: clamp(1rem, 1.35vw, 1.13rem);
+        line-height: 1.65;
+      }
+      .not-found-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .75rem;
+      }
+      .not-found-links {
+        padding: clamp(1.5rem, 3.5vw, 2.4rem);
+        color: #cad8e3;
+        background: var(--color-primary, #0b1f3a);
+        border-radius: var(--radius-md, 12px);
+        box-shadow: var(--shadow-lg, 0 14px 38px rgba(11, 43, 76, .16));
+      }
+      .not-found-links-title {
+        margin: 0 0 .65rem;
+        padding-bottom: .9rem;
+        color: #fff;
+        font-family: var(--font-display, "Segoe UI", system-ui, sans-serif);
+        font-size: .82rem;
+        font-weight: 750;
+        letter-spacing: .085em;
+        text-transform: uppercase;
+        border-bottom: 1px solid rgba(222, 233, 240, .2);
+      }
+      .not-found-links ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .not-found-links li { margin: 0; }
+      .not-found-links li + li { border-top: 1px solid rgba(222, 233, 240, .13); }
+      .not-found-links a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 50px;
+        padding: .55rem 0;
+        color: #d7e3ec;
+        font-weight: 650;
+        line-height: 1.35;
+        text-decoration: none;
+        transition: color .18s ease;
+      }
+      .not-found-links a span {
+        color: var(--color-focus, #f97316);
+        font-size: 1.05rem;
+        transition: transform .18s ease;
+      }
+      .not-found-links a:hover {
+        color: #fff;
+        text-decoration: none;
+      }
+      .not-found-links a:hover span { transform: translateX(3px); }
+
+      @media (max-width: 820px) {
+        .not-found-layout {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+        .not-found-copy h1 { max-width: 17ch; }
+      }
+
+      @media (max-width: 520px) {
+        .not-found-page { padding-block: 2.8rem 3.5rem; }
+        .not-found-code { font-size: 6.25rem; }
+        .not-found-actions { flex-direction: column; align-items: stretch; }
+        .not-found-actions .btn { width: 100%; }
+        .not-found-links { padding: 1.35rem; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .not-found-links a,
+        .not-found-links a span { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {{ partial "site-header.html" . }}
+    <main class="page page--error-404" id="main">
+      <section class="not-found-page" aria-labelledby="not-found-title">
+        <div class="container not-found-layout">
+          <div class="not-found-copy">
+            <span class="not-found-code" aria-hidden="true">404</span>
+            <p class="not-found-eyebrow">Page not found</p>
+            <h1 id="not-found-title">This page is not available.</h1>
+            <p class="not-found-text">The address may have changed or no longer exist. Use the navigation links to continue to existing AlumCasting resources.</p>
+            <div class="not-found-actions">
+              <a class="btn btn-accent btn-lg" href="{{ partial "abspath.html" "/" }}">Home</a>
+              <a class="btn btn-ghost btn-lg" href="{{ partial "abspath.html" "/manufacturing-capabilities/" }}">Manufacturing Capabilities</a>
+            </div>
+          </div>
+          <nav class="not-found-links" aria-label="Helpful links">
+            <p class="not-found-links-title">Explore AlumCasting</p>
+            <ul>
+              <li><a href="{{ partial "abspath.html" "/aluminum-die-casting/" }}">Aluminum Die Casting <span aria-hidden="true">→</span></a></li>
+              <li><a href="{{ partial "abspath.html" "/manufacturing-capabilities/" }}">Manufacturing Capabilities <span aria-hidden="true">→</span></a></li>
+              <li><a href="{{ partial "abspath.html" "/porosity-control-x-ray-inspection-castings/" }}">Quality &amp; Inspection <span aria-hidden="true">→</span></a></li>
+              <li><a href="{{ partial "abspath.html" "/blog/" }}">Engineering Blog <span aria-hidden="true">→</span></a></li>
+              <li><a href="{{ partial "abspath.html" "/contact/" }}">Contact / RFQ <span aria-hidden="true">→</span></a></li>
+            </ul>
+          </nav>
+        </div>
+      </section>
+    </main>
+    {{ partial "site-footer.html" . }}
+  </body>
+</html>
