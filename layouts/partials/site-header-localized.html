@@ -1,0 +1,23 @@
+{{- $lang := .Params.language -}}
+{{- $ui := (index hugo.Data.i18n $lang).ui -}}
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ partial "abspath.html" (printf "/%s/" $lang) }}" aria-label="AlumCasting — {{ $ui.home }}">
+      <img src="{{ "images/alumcasting-mark.svg" | absURL }}" alt="" aria-hidden="true" class="brand-logo" width="42" height="42">
+      <span class="brand-copy"><span class="brand-name">AlumCasting</span><span class="brand-tagline">{{ $ui.brand_tagline }}</span></span>
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-cb" aria-label="{{ $ui.menu }}" aria-controls="primary-navigation">
+    <label for="nav-toggle" class="nav-toggle" aria-hidden="true"><span class="nav-toggle-label">{{ $ui.menu }}</span><span class="nav-toggle-icon"><span></span><span></span><span></span></span></label>
+    <nav id="primary-navigation" class="nav-menu" aria-label="{{ $ui.nav_label }}">
+      <ul>
+        <li><a href="{{ partial "abspath.html" (printf "/%s/" $lang) }}">{{ $ui.home }}</a></li>
+        {{- range first 4 $ui.nav }}
+        <li><a href="{{ partial "abspath.html" .url }}">{{ .label }}</a></li>
+        {{- end }}
+        {{ partial "language-selector.html" . }}
+        <li class="nav-cta"><a class="btn" href="{{ partial "abspath.html" (printf "/%s/contact/" $lang) }}">{{ (index $ui.nav (sub (len $ui.nav) 1)).label }}</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<script>(function(){var l=document.querySelector(".site-header .language-selector");if(!l)return;var s=l.querySelector(":scope > summary"),n=document.querySelector("#nav-toggle");document.addEventListener("keydown",function(e){if(e.key==="Escape"&&l.open){l.open=false;if(s)s.focus();}});document.addEventListener("click",function(e){if(l.open&&!l.contains(e.target))l.open=false;});l.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){l.open=false;});});if(n)n.addEventListener("change",function(){if(!n.checked)l.open=false;});})()</script>

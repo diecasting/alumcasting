@@ -7,6 +7,7 @@
   "@id": {{ "https://alumcasting.com/#organization" | jsonify | safeJS }},
   "name": "AlumCasting",
   "legalName": "Kingship (Dongguan) Precision Manufacturing Co., Ltd.",
+  "description": "AlumCasting is the website brand of Kingship (Dongguan) Precision Manufacturing Co., Ltd.",
   "url": "https://alumcasting.com/",
   "logo": "https://alumcasting.com/images/KingShip-Logo.webp"
 }
@@ -28,11 +29,36 @@
     "height": 1080
   },{{ end }}
   "isPartOf": { "@id": {{ "https://alumcasting.com/#organization" | jsonify | safeJS }} },
+  {{- $isGerman := eq .Params.language "de" -}}
+  {{- $isSpanish := eq .Params.language "es" -}}
+  {{- $isJapanese := eq .Params.language "ja" -}}
+  {{- $isItalian := eq .Params.language "it" -}}
+  {{- $isKorean := eq .Params.language "ko" -}}
+  {{- $currentPath := strings.TrimPrefix "/alumcasting" .RelPermalink -}}
+  {{- $localizedHome := or (eq $currentPath "/de/") (eq $currentPath "/es/") (eq $currentPath "/ja/") (eq $currentPath "/it/") (eq $currentPath "/ko/") -}}
+  {{- $breadcrumbHome := .Site.Home.RelPermalink -}}
+  {{- $breadcrumbName := "Home" -}}
+  {{- if $isGerman -}}
+    {{- $breadcrumbHome = "/de/" -}}
+    {{- $breadcrumbName = "Startseite" -}}
+  {{- else if $isSpanish -}}
+    {{- $breadcrumbHome = "/es/" -}}
+    {{- $breadcrumbName = "Inicio" -}}
+  {{- else if $isJapanese -}}
+    {{- $breadcrumbHome = "/ja/" -}}
+    {{- $breadcrumbName = "ホーム" -}}
+  {{- else if $isItalian -}}
+    {{- $breadcrumbHome = "/it/" -}}
+    {{- $breadcrumbName = "Home" -}}
+  {{- else if $isKorean -}}
+    {{- $breadcrumbHome = "/ko/" -}}
+    {{- $breadcrumbName = "홈" -}}
+  {{- end -}}
   "breadcrumb": {
     "@type": "BreadcrumbList",
     "@id": {{ printf "%s#breadcrumb" (partial "produrl.html" .RelPermalink) | jsonify | safeJS }},
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ partial "produrl.html" .Site.Home.RelPermalink | jsonify | safeJS }} }{{ if not .IsHome }},
+      { "@type": "ListItem", "position": 1, "name": {{ $breadcrumbName | jsonify | safeJS }}, "item": {{ partial "produrl.html" $breadcrumbHome | jsonify | safeJS }} }{{ if and (not .IsHome) (not $localizedHome) }},
       { "@type": "ListItem", "position": 2, "name": {{ .Title | jsonify | safeJS }}, "item": {{ partial "produrl.html" .RelPermalink | jsonify | safeJS }} }{{ end }}
     ]
   }

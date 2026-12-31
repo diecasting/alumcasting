@@ -1,0 +1,51 @@
+{{- $data := hugo.Data.language_navigation -}}
+{{- $path := strings.TrimPrefix "/alumcasting" (.RelPermalink | default "/") -}}
+{{- $currentCode := "en" -}}
+{{- range $loc := $data.locales -}}
+  {{- if and (ne $loc.code "en") $loc.landing (hasPrefix $path $loc.landing) -}}
+    {{- $currentCode = $loc.code -}}
+  {{- end -}}
+{{- end -}}
+{{- $currentRoute := dict -}}
+{{- range $route := $data.routes -}}
+  {{- if eq (index $route $currentCode) $path -}}
+    {{- $currentRoute = $route -}}
+  {{- end -}}
+{{- end -}}
+{{- $currentLocale := dict -}}
+{{- range $loc := $data.locales -}}
+  {{- if eq $loc.code $currentCode -}}
+    {{- $currentLocale = $loc -}}
+  {{- end -}}
+{{- end -}}
+<li class="nav-language">
+  <details class="language-selector" data-current-locale="{{ $currentCode }}">
+    <summary aria-label="{{ if in (slice "ja" "it" "ko") $currentCode }}{{ (index (index hugo.Data.i18n $currentCode) "ui").language_aria }}{{ else if eq $currentCode "de" }}Sprache{{ else if eq $currentCode "es" }}Idioma{{ else }}Language{{ end }}: {{ $currentLocale.label }}">
+      <span class="language-code" aria-hidden="true">{{ $currentLocale.short }}</span>
+      <span class="caret" aria-hidden="true"></span>
+    </summary>
+    <ul class="dropdown language-menu" aria-label="{{ if in (slice "ja" "it" "ko") $currentCode }}{{ (index (index hugo.Data.i18n $currentCode) "ui").language_menu }}{{ else if eq $currentCode "de" }}Verfügbare Sprachen{{ else if eq $currentCode "es" }}Idiomas disponibles{{ else }}Available languages{{ end }}">
+      {{- range $loc := $data.locales -}}
+        {{- $renderable := in (slice "available" "available_review_pending") $loc.status -}}
+        {{- if and $renderable $loc.landing -}}
+          {{- $href := $loc.landing -}}
+          {{- $fallback := true -}}
+          {{- if eq $loc.code $currentCode -}}
+            {{- $href = $path -}}
+            {{- $fallback = false -}}
+          {{- else -}}
+            {{- with index $currentRoute $loc.code -}}
+              {{- $href = . -}}
+              {{- $fallback = false -}}
+            {{- end -}}
+          {{- end }}
+          <li>
+            <a href="{{ partial "abspath.html" $href }}" lang="{{ $loc.code }}" data-language-code="{{ $loc.code }}" data-fallback="{{ if $fallback }}true{{ else }}false{{ end }}"{{ if eq $loc.code $currentCode }} aria-current="page"{{ end }}>
+              {{ $loc.label }}{{ if $fallback }} <span class="language-note">{{ $loc.fallback_note }}</span>{{ end }}
+            </a>
+          </li>
+        {{- end -}}
+      {{- end }}
+    </ul>
+  </details>
+</li>

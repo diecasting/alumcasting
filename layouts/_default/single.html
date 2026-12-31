@@ -1,17 +1,77 @@
 {{ define "main" }}
-<main class="page" id="main">
-  <header class="page-hero">
-    <div class="container">
-      {{- if eq .Params.schema_type "Article" }}<span class="article-meta">Technical Article</span>{{ end -}}
-      <h1>{{ .Title }}</h1>
-      {{- with .Description }}<p class="lede">{{ . }}</p>{{- end }}
-      {{- with .Params.cta }}<a class="btn btn-accent btn-lg" href="{{ partial "abspath.html" $.Params.cta_url }}">{{ . }}</a>{{- end }}
+{{- $isGerman := eq .Params.language "de" -}}
+{{- $isSpanish := eq .Params.language "es" -}}
+{{- $isJapanese := eq .Params.language "ja" -}}
+{{- $isItalian := eq .Params.language "it" -}}
+{{- $isKorean := eq .Params.language "ko" -}}
+{{- $currentPath := strings.TrimPrefix "/alumcasting" .RelPermalink -}}
+{{- $isContact := in (slice "/contact/" "/de/contact/" "/es/contact/" "/ja/contact/" "/it/contact/" "/ko/contact/") $currentPath -}}
+{{- $isService := eq .Params.page_type "service" -}}
+{{- $isArticle := eq .Params.schema_type "Article" -}}
+{{- $isAbout := eq .Params.page_type "about" -}}
+{{- $variant := "technical" -}}
+{{- if $isContact }}{{ $variant = "contact" }}{{ else if $isService }}{{ $variant = "service" }}{{ else if $isAbout }}{{ $variant = "about" }}{{ else if $isArticle }}{{ $variant = "article" }}{{ end -}}
+{{- $displayTitle := .Title | replaceRE "\\s*\\| AlumCasting\\s*$" "" -}}
+{{- $headingTitle := $displayTitle | replaceRE "X-Ray" "X‑Ray" | replaceRE "X-ray" "X‑ray" -}}
+{{- $hasToc := and (not $isContact) (gt (len .TableOfContents) 180) (ge .WordCount 650) -}}
+{{- $body := .Content | replaceRE "<h1[^>]*>.*?</h1>" "" -}}
+{{- $body = $body | replaceRE `<table>` `<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>` -}}
+{{- $body = $body | replaceRE `</table>` `</table></div>` -}}
+{{- if $isGerman -}}
+  {{- $body = $body | replaceRE `aria-label="Scrollable table"` `aria-label="Scrollbare Tabelle"` -}}
+{{- else if $isSpanish -}}
+  {{- $body = $body | replaceRE `aria-label="Scrollable table"` `aria-label="Tabla desplazable"` -}}
+{{- else if $isJapanese -}}
+  {{- $body = $body | replaceRE `aria-label="Scrollable table"` `aria-label="スクロール可能な表"` -}}
+{{- else if $isItalian -}}
+  {{- $body = $body | replaceRE `aria-label="Scrollable table"` `aria-label="Tabella scorrevole"` -}}
+{{- else if $isKorean -}}
+  {{- $body = $body | replaceRE `aria-label="Scrollable table"` `aria-label="스크롤 가능한 표"` -}}
+{{- end -}}
+<main class="page page--interior page--{{ $variant }}" id="main">
+  <header class="page-hero page-hero--interior page-hero--{{ $variant }}">
+    <div class="container page-hero-layout{{ if not .Params.cta }} page-hero-layout--single{{ end }}">
+      <div class="page-hero-copy">
+        <nav class="breadcrumbs" aria-label="{{ if $isGerman }}Pfadnavigation{{ else if $isSpanish }}Ruta de navegación{{ else if $isJapanese }}パンくずリスト{{ else if $isItalian }}Percorso di navigazione{{ else if $isKorean }}탐색 경로{{ else }}Breadcrumb{{ end }}">
+          <ol>
+            <li><a href="{{ if $isGerman }}{{ partial "abspath.html" "/de/" }}{{ else if $isSpanish }}{{ partial "abspath.html" "/es/" }}{{ else if $isJapanese }}{{ partial "abspath.html" "/ja/" }}{{ else if $isItalian }}{{ partial "abspath.html" "/it/" }}{{ else if $isKorean }}{{ partial "abspath.html" "/ko/" }}{{ else }}{{ partial "abspath.html" "/" }}{{ end }}">{{ if $isGerman }}Startseite{{ else if $isSpanish }}Inicio{{ else if $isJapanese }}ホーム{{ else if $isItalian }}Home{{ else if $isKorean }}홈{{ else }}Home{{ end }}</a></li>
+            {{- range .Ancestors.Reverse }}
+              {{- if and (not .IsHome) (ne .RelPermalink "/ko/") (ne .RelPermalink "/de/") (ne .RelPermalink "/es/") }}
+                <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+              {{- end }}
+            {{- end }}
+            <li><span aria-current="page">{{ $displayTitle }}</span></li>
+          </ol>
+        </nav>
+        {{- if $isArticle }}<span class="article-meta">{{ if $isGerman }}Technischer Artikel{{ else if $isSpanish }}Artículo técnico{{ else if $isJapanese }}技術記事{{ else if $isItalian }}Articolo tecnico{{ else if $isKorean }}기술 문서{{ else }}Technical Article{{ end }}</span>{{ end -}}
+        <h1>{{ $headingTitle }}</h1>
+        {{- with .Description }}<p class="lede">{{ . }}</p>{{- end }}
+      </div>
+      {{- with .Params.cta }}
+        <div class="page-hero-action">
+          <a class="btn btn-accent btn-lg" href="{{ partial "abspath.html" $.Params.cta_url }}">{{ . }}</a>
+        </div>
+      {{- end }}
     </div>
   </header>
 
-  <div class="container content">
-    {{ .Content | replaceRE "<h1[^>]*>.*?</h1>" "" | safeHTML }}
-  </div>
+  {{- if $isContact }}
+    <div class="container content contact-content">
+      {{ $body | safeHTML }}
+    </div>
+  {{- else }}
+    <div class="container interior-layout{{ if $hasToc }} interior-layout--with-toc{{ end }}">
+      {{- if $hasToc }}
+        <details class="article-toc" open>
+          <summary>{{ if $isGerman }}Auf dieser Seite{{ else if $isSpanish }}En esta página{{ else if $isJapanese }}このページの内容{{ else if $isItalian }}In questa pagina{{ else if $isKorean }}이 페이지의 내용{{ else }}On this page{{ end }}</summary>
+          {{ .TableOfContents }}
+        </details>
+      {{- end }}
+      <article class="content content--article">
+        {{ $body | safeHTML }}
+      </article>
+    </div>
+  {{- end }}
 
   {{- partial "related-cards.html" . -}}
   {{- partial "cta-band.html" . -}}

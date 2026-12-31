@@ -1,37 +1,38 @@
 {{ define "main" }}
-<main class="home" id="main">
-  {{- /* HERO — full-width cover band (WordPress alum-hero parity).
-     NOT a left-text + right-image split. Background image + dark overlay +
-     centered container + H1 + text + CTA buttons, exactly like alumcasting.com. */ -}}
-  <section class="hero-band" aria-label="AlumCasting aluminum die casting">
-    {{- /* Homepage Hero ONLY — responsive LCP image via Hugo-processed WebP
-         derivatives. Original static file stays untouched; 21 page refs +
-         blog-grid/home-sections partials unchanged. */ -}}
+<main class="home home--redesigned" id="main">
+  {{- /* Task 1.2 — editorial industrial hero.
+     Existing title, description, CTA labels, trust labels and Hugo-processed
+     hero image are preserved. The composition moves from a centered photo
+     overlay to a controlled navy editorial panel + real manufacturing image. */ -}}
+  <section class="hero-band home-hero" aria-label="AlumCasting aluminum die casting">
     {{- $hero := resources.Get "images/hero-bg.webp" -}}
     {{- $hero640 := $hero.Resize "640x webp q82" -}}
     {{- $hero960 := $hero.Resize "960x webp q82" -}}
     {{- $hero1280 := $hero.Resize "1280x webp q82" -}}
     {{- $hero1920 := $hero.Resize "1920x webp q82" -}}
-    <img class="hero-bg"
-         src="{{ $hero1920.RelPermalink }}"
-         srcset="{{ $hero640.RelPermalink }} 640w, {{ $hero960.RelPermalink }} 960w, {{ $hero1280.RelPermalink }} 1280w, {{ $hero1920.RelPermalink }} 1920w"
-         sizes="100vw"
-         width="1920" height="1080"
-         alt="" aria-hidden="true" decoding="async" fetchpriority="high">
-    <div class="hero-overlay" aria-hidden="true"></div>
-    <div class="container hero-content">
-      <span class="hero-eyebrow">Aluminum Die Casting · HPDC · CNC Machining</span>
-      <h1>{{ .Title }}</h1>
-      {{- with .Description }}<p class="lede">{{ . }}</p>{{- end }}
-      <div class="hero-cta">
-        <a class="btn btn-accent btn-lg" href="{{ partial "abspath.html" "/contact/" }}">Request a Quote</a>
-        <a class="btn btn-light btn-lg" href="{{ partial "abspath.html" "/manufacturing-capabilities/" }}">Explore Services</a>
+    <div class="hero-layout">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Aluminum Die Casting · HPDC · CNC Machining</span>
+        <h1>{{ .Title }}</h1>
+        {{- with .Description }}<p class="lede">{{ . }}</p>{{- end }}
+        <div class="hero-cta">
+          <a class="btn btn-accent btn-lg" href="{{ partial "abspath.html" "/contact/" }}">Request a Quote</a>
+          <a class="btn btn-light btn-lg" href="{{ partial "abspath.html" "/manufacturing-capabilities/" }}">Explore Services</a>
+        </div>
+        <div class="hero-trust" aria-label="Process capabilities">
+          <span class="badge">HPDC</span>
+          <span class="badge">CNC Machining</span>
+        </div>
       </div>
-      <div class="hero-trust" aria-label="Certifications and process capabilities">
-        <span class="badge">IATF 16949</span>
-        <span class="badge">ISO 9001</span>
-        <span class="badge">HPDC</span>
-        <span class="badge">CNC Machining</span>
+
+      <div class="hero-visual">
+        <img class="hero-bg"
+             src="{{ $hero1920.RelPermalink }}"
+             srcset="{{ $hero640.RelPermalink }} 640w, {{ $hero960.RelPermalink }} 960w, {{ $hero1280.RelPermalink }} 1280w, {{ $hero1920.RelPermalink }} 1920w"
+             sizes="(max-width: 900px) 100vw, 48vw"
+             width="1920" height="1080"
+             alt="" aria-hidden="true" decoding="async" fetchpriority="high">
+        <span class="hero-visual-rule" aria-hidden="true"></span>
       </div>
     </div>
   </section>

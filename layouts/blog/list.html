@@ -1,16 +1,28 @@
-{{- /* P.4.7 — Blog listing (layout: "blog" from content/blog/_index.md).
-   Page hero + curated real-article grid + final CTA. No invented articles. */ -}}
+{{- /* Task 1.3 — curated engineering resource index.
+   The existing blog-grid partial remains the source of the curated article
+   selection and image mapping. */ -}}
 {{ define "main" }}
-<main class="page" id="main">
-  <header class="page-hero">
-    <div class="container">
-      <span class="article-meta">Resources</span>
-      <h1>{{ .Title }}</h1>
-      {{- with .Description }}<p class="lede">{{ . }}</p>{{- end }}
+{{- $displayTitle := .Title | replaceRE "\\s*\\| AlumCasting\\s*$" "" -}}
+<main class="page page--interior page--blog" id="main">
+  <header class="page-hero page-hero--interior page-hero--blog">
+    <div class="container page-hero-layout page-hero-layout--single">
+      <div class="page-hero-copy">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="{{ partial "abspath.html" "/" }}">Home</a></li>
+            <li><span aria-current="page">{{ $displayTitle }}</span></li>
+          </ol>
+        </nav>
+        <span class="article-meta">Resources</span>
+        <h1>{{ $displayTitle }}</h1>
+        {{- with .Description }}<p class="lede">{{ . }}</p>{{- end }}
+      </div>
     </div>
   </header>
 
-  <section class="section">
+  {{- with .Content }}<div class="container content blog-index-intro">{{ . }}</div>{{ end }}
+
+  <section class="section blog-index-section">
     <div class="container">
       {{- partial "blog-grid.html" . -}}
     </div>

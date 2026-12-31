@@ -1,0 +1,44 @@
+{{- $lang := .lang -}}
+{{- $r := (index hugo.Data.i18n $lang).rfq -}}
+{{- $materialValues := slice "Aluminum (general)" "A356 Aluminum" "A380 Aluminum" "A383 Aluminum" "ADC12 Aluminum" "Magnesium (general)" "AM60B Magnesium" "AZ91D Magnesium" "Zinc" "Other / Not sure" -}}
+{{- $processValues := slice "High-Pressure Die Casting" "Semi-Solid (Thixo/Rheo)" "Gravity Die Casting" "Sand Casting" "CNC Machining" "Die Casting Tooling" "Other / Not sure" -}}
+{{- $volumeValues := slice "Prototype" "Low Volume" "Production" "High Volume" -}}
+<div class="rfq-localized" lang="{{ $lang }}">
+<p class="rfq-note"><strong>{{ $r.scope_title }}:</strong> {{ $r.scope_text }}</p>
+<form class="rfq-form" data-lang="{{ $lang }}" action="https://formspree.io/f/xpqgbdly" method="POST">
+  <input type="hidden" name="subject" value="AlumCasting RFQ &#123;&#123; rfq_id &#125;&#125; — New Inquiry">
+  <input id="rfq-id-{{ $lang }}" type="hidden" name="rfq_id" value="">
+  <label for="rfq-name-{{ $lang }}">{{ $r.name }}<input id="rfq-name-{{ $lang }}" type="text" name="name" required></label>
+  <label for="rfq-email-{{ $lang }}">{{ $r.email }}<input id="rfq-email-{{ $lang }}" type="email" name="email" required></label>
+  <label for="rfq-company-{{ $lang }}">{{ $r.company }}<input id="rfq-company-{{ $lang }}" type="text" name="company"></label>
+  <label for="rfq-phone-{{ $lang }}">{{ $r.phone }}<input id="rfq-phone-{{ $lang }}" type="tel" name="phone"></label>
+  <fieldset><legend>{{ $r.legend }}</legend>
+    <label for="rfq-material-{{ $lang }}">{{ $r.material }}<select id="rfq-material-{{ $lang }}" name="material"><option value="">{{ $r.select }}</option>{{ range $i,$label := $r.materials }}<option value="{{ index $materialValues $i }}">{{ $label }}</option>{{ end }}</select></label>
+    <label for="rfq-process-{{ $lang }}">{{ $r.process }}<select id="rfq-process-{{ $lang }}" name="process"><option value="">{{ $r.select }}</option>{{ range $i,$label := $r.processes }}<option value="{{ index $processValues $i }}">{{ $label }}</option>{{ end }}</select></label>
+    <label for="rfq-volume-{{ $lang }}">{{ $r.volume }}<select id="rfq-volume-{{ $lang }}" name="annual_volume"><option value="">{{ $r.select }}</option>{{ range $i,$label := $r.volumes }}<option value="{{ index $volumeValues $i }}">{{ $label }}</option>{{ end }}</select></label>
+  </fieldset>
+  <label for="rfq-message-{{ $lang }}">{{ $r.details }}<textarea id="rfq-message-{{ $lang }}" name="message" rows="6" required></textarea></label>
+  <label for="rfq-drawing-{{ $lang }}">{{ $r.drawing }}<input id="rfq-drawing-{{ $lang }}" type="text" name="drawing_reference" placeholder="{{ $r.drawing_placeholder }}"></label>
+  <p class="rfq-note"><strong>{{ $r.attachments_title }}:</strong> {{ $r.attachments_pre }} <a href="mailto:hank@alumcasting.com">hank@alumcasting.com</a> {{ $r.attachments_post }}</p>
+  <p class="rfq-note"><strong>{{ $r.data_title }}:</strong> {{ $r.data_text }}</p>
+  <button type="submit" class="btn btn-accent">{{ $r.submit }}</button>
+  <div class="rfq-status" role="status" aria-live="polite"></div>
+</form>
+</div>
+<script>
+(function(){
+  function pad(value,length){var text=String(value);while(text.length<length)text='0'+text;return text;}
+  function createRfqId(){if(!window.crypto||typeof window.crypto.getRandomValues!=='function')return '';var bytes=new Uint8Array(6);window.crypto.getRandomValues(bytes);var suffix='';for(var i=0;i<bytes.length;i++)suffix+=pad(bytes[i].toString(16),2);var now=new Date();return 'RFQ-'+pad(now.getUTCFullYear(),4)+pad(now.getUTCMonth()+1,2)+pad(now.getUTCDate(),2)+'-'+suffix.toUpperCase();}
+  var f=document.querySelector('form.rfq-form[data-lang="{{ $lang }}"]');if(!f||f.dataset.a3bound)return;f.dataset.a3bound='1';
+  var idField=f.querySelector('input[name="rfq_id"]'),submitButton=f.querySelector('button[type="submit"]'),status=f.querySelector('.rfq-status');
+  var msg={name:{{ $r.validation_name|jsonify|safeJS }},emailMissing:{{ $r.validation_email|jsonify|safeJS }},emailInvalid:{{ $r.validation_email_invalid|jsonify|safeJS }},message:{{ $r.validation_message|jsonify|safeJS }},sending:{{ $r.sending|jsonify|safeJS }},refUnavailable:{{ $r.ref_unavailable|jsonify|safeJS }},refFailed:{{ $r.ref_failed|jsonify|safeJS }},success:{{ $r.success|jsonify|safeJS }},httpFailure:{{ $r.http_failure|jsonify|safeJS }},networkFailure:{{ $r.network_failure|jsonify|safeJS }}};
+  f.querySelectorAll('[required]').forEach(function(field){field.addEventListener('invalid',function(){var message='';if(field.validity.valueMissing&&field.name==='name')message=msg.name;if(field.validity.valueMissing&&field.name==='email')message=msg.emailMissing;if(field.validity.typeMismatch&&field.name==='email')message=msg.emailInvalid;if(field.validity.valueMissing&&field.name==='message')message=msg.message;field.setCustomValidity(message);});field.addEventListener('input',function(){field.setCustomValidity('');});});
+  if(!idField||!submitButton||!status)return;var pendingId=idField.value,emitted=Object.create(null),inFlight=false;
+  function format(template,ref){return template.replace('{ref}',ref);}
+  function setStatus(message,isError){status.textContent=message||'';status.className='rfq-status'+(isError?' is-error':'');}
+  function fail(message){inFlight=false;submitButton.disabled=false;setStatus(message,true);}
+  if(!/^RFQ-\d{8}-[0-9A-F]{12}$/.test(pendingId))pendingId=createRfqId();if(!pendingId){submitButton.disabled=true;setStatus(msg.refUnavailable,true);return;}idField.value=pendingId;
+  f.addEventListener('submit',function(e){if(inFlight){e.preventDefault();return;}if(!/^RFQ-\d{8}-[0-9A-F]{12}$/.test(pendingId)){e.preventDefault();setStatus(msg.refFailed,true);return;}idField.value=pendingId;inFlight=true;submitButton.disabled=true;setStatus(msg.sending,false);if(typeof gtag!=='function'){e.preventDefault();HTMLFormElement.prototype.submit.call(f);return;}e.preventDefault();
+    fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(resp){return resp.json().catch(function(){return {};}).then(function(body){return{httpOk:resp.ok,body:body};});}).then(function(result){if(result.httpOk&&result.body&&(result.body.ok||result.body.success)){if(!emitted[pendingId]){emitted[pendingId]=true;try{gtag('event','generate_lead',{currency:'USD',value:10,lead_type:'rfq',form_name:'contact-form',form_id:'rfq-form',rfq_id:pendingId});}catch(_){}}f.innerHTML='<p class="rfq-note" style="font-size:1rem;color:#0d4a8e">'+format(msg.success,pendingId)+'</p>';}else{fail(format(msg.httpFailure,pendingId));}}).catch(function(){fail(format(msg.networkFailure,pendingId));});});
+})();
+</script>

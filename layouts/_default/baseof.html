@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html lang="{{ if eq .Params.language "ko" }}ko{{ else }}{{ .Site.Language.Locale | default "en" }}{{ end }}">
+{{- $htmlLang := .Site.Language.Locale | default "en" -}}
+{{- if in (slice "ja" "it" "ko" "de" "es") .Params.language }}{{ $htmlLang = .Params.language }}{{ end -}}
+<html lang="{{ $htmlLang }}">
   <head>
     {{ partial "head.html" . }}
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    {{ partial "site-header.html" . }}
+    {{- $localized := in (slice "ja" "it" "ko") .Params.language -}}
+    <a class="skip-link" href="#main">{{ if $localized }}{{ (index (index hugo.Data.i18n .Params.language) "ui").skip }}{{ else if eq .Params.language "de" }}Zum Inhalt springen{{ else if eq .Params.language "es" }}Ir al contenido{{ else }}Skip to content{{ end }}</a>
+    {{ if $localized }}{{ partial "site-header-localized.html" . }}{{ else if eq .Params.language "de" }}{{ partial "site-header-de.html" . }}{{ else if eq .Params.language "es" }}{{ partial "site-header-es.html" . }}{{ else }}{{ partial "site-header.html" . }}{{ end }}
     {{ block "main" . }}{{ end }}
-    {{ partial "site-footer.html" . }}
+    {{ if $localized }}{{ partial "site-footer-localized.html" . }}{{ else if eq .Params.language "de" }}{{ partial "site-footer-de.html" . }}{{ else if eq .Params.language "es" }}{{ partial "site-footer-es.html" . }}{{ else }}{{ partial "site-footer.html" . }}{{ end }}
   </body>
 </html>

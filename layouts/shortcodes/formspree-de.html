@@ -1,0 +1,190 @@
+{{- /* German RFQ form. Formspree endpoint, field names, POST method, no-upload
+   behavior, RFQ reference generation and existing generate_lead event shape
+   are preserved. Only visible German UI and diagnostic wording are localized. */ -}}
+<style>
+.rfq-form{max-width:640px;margin:1.5rem 0;font-family:inherit}
+.rfq-form .rfq-row{display:flex;gap:1rem;flex-wrap:wrap}
+.rfq-form label{display:block;flex:1 1 240px;margin:.4rem 0;font-weight:600;font-size:.95rem}
+.rfq-form input,.rfq-form select,.rfq-form textarea{display:block;width:100%;margin-top:.3rem;padding:.55rem;
+  border:1px solid #b7c4d6;border-radius:6px;font:inherit;font-weight:400;box-sizing:border-box;background:#fff}
+.rfq-form fieldset.rfq-qual{border:1px solid #dde5ef;border-radius:8px;padding:.4rem 1rem 1rem;margin:.6rem 0;background:#f7faff}
+.rfq-form fieldset.rfq-qual legend{font-weight:700;font-size:.9rem;color:#0d4a8e;padding:0 .4rem}
+.rfq-form .rfq-note{font-size:.82rem;color:#5a6b7b;margin:.5rem 0 0;line-height:1.4}
+.rfq-form .rfq-status{font-size:.9rem;margin:.65rem 0 0;line-height:1.4}
+.rfq-form .rfq-status.is-error{color:#9b1c1c}
+.rfq-form button{margin-top:.8rem;padding:.65rem 1.4rem;border:0;border-radius:6px;cursor:pointer;
+  background:#F97316;color:#fff;font:inherit;font-weight:700}
+.rfq-form button:hover{background:#EA580C}
+.rfq-form button:disabled{background:#9ca3af;cursor:not-allowed}
+</style>
+<form class="rfq-form" action="https://formspree.io/f/xpqgbdly" method="POST">
+  <input type="hidden" name="subject" value="AlumCasting RFQ &#123;&#123; rfq_id &#125;&#125; — New Inquiry">
+  <input id="rfq-id-de" type="hidden" name="rfq_id" value="">
+  <p class="rfq-note"><strong>Kostenlose erste Prüfung und Angebot:</strong> Ihre Projektanfrage beginnt mit der kostenlosen ersten technischen Prüfung Ihrer Bauteilzeichnung. Sie ist auf eine erste Zeichnungseinschätzung begrenzt und umfasst keine vollständige DFM-Analyse, Simulation, Detailkonstruktion, Werkzeugkonstruktion oder umfassende technische Beratung. Nach dieser Prüfung folgt ein formelles Angebot, sofern die erforderlichen technischen und kaufmännischen Informationen vorliegen; es basiert auf den geprüften Anforderungen und den verfügbaren Projektinformationen.</p>
+  <div class="rfq-row">
+    <label for="rfq-name-de">Name *<input id="rfq-name-de" type="text" name="name" required></label>
+    <label for="rfq-email-de">E-Mail *<input id="rfq-email-de" type="email" name="email" required></label>
+  </div>
+  <div class="rfq-row">
+    <label for="rfq-company-de">Unternehmen<input id="rfq-company-de" type="text" name="company"></label>
+    <label for="rfq-phone-de">Telefon<input id="rfq-phone-de" type="tel" name="phone"></label>
+  </div>
+  <fieldset class="rfq-qual">
+    <legend>Projektqualifizierung (optional)</legend>
+    <div class="rfq-row">
+      <label for="rfq-material-de">Werkstoff
+        <select id="rfq-material-de" name="material">
+          <option value="">— Auswählen —</option>
+          <option value="Aluminum (general)">Aluminium (allgemein)</option>
+          <option value="A356 Aluminum">Aluminium A356</option>
+          <option value="A380 Aluminum">Aluminium A380</option>
+          <option value="A383 Aluminum">Aluminium A383</option>
+          <option value="ADC12 Aluminum">Aluminium ADC12</option>
+          <option value="Magnesium (general)">Magnesium (allgemein)</option>
+          <option value="AM60B Magnesium">Magnesium AM60B</option>
+          <option value="AZ91D Magnesium">Magnesium AZ91D</option>
+          <option value="Zinc">Zink</option>
+          <option value="Other / Not sure">Sonstiger / noch unklar</option>
+        </select>
+      </label>
+      <label for="rfq-process-de">Fertigungsverfahren
+        <select id="rfq-process-de" name="process">
+          <option value="">— Auswählen —</option>
+          <option value="High-Pressure Die Casting">Hochdruck-Druckguss</option>
+          <option value="Semi-Solid (Thixo/Rheo)">Halbfestmetallguss (Thixo/Rheo)</option>
+          <option value="Gravity Die Casting">Schwerkraftkokillenguss</option>
+          <option value="Sand Casting">Sandguss</option>
+          <option value="CNC Machining">CNC-Bearbeitung</option>
+          <option value="Die Casting Tooling">Druckguss-Werkzeugbau</option>
+          <option value="Other / Not sure">Sonstiges / noch unklar</option>
+        </select>
+      </label>
+    </div>
+    <div class="rfq-row">
+      <label for="rfq-volume-de">Geschätztes Jahresvolumen
+        <select id="rfq-volume-de" name="annual_volume">
+          <option value="">— Auswählen —</option>
+          <option value="Prototype">Prototyp</option>
+          <option value="Low Volume">Kleine Serie</option>
+          <option value="Production">Serienfertigung</option>
+          <option value="High Volume">Große Serie</option>
+        </select>
+      </label>
+    </div>
+  </fieldset>
+  <label for="rfq-message-de">Projektdetails *<textarea id="rfq-message-de" name="message" rows="6" required></textarea></label>
+  <label for="rfq-drawing-de">Zeichnungs- oder Dateireferenz (optional)<input id="rfq-drawing-de" type="text" name="drawing_reference" placeholder="z. B. Dateiname, Teilenummer oder Link"></label>
+  <p class="rfq-note"><strong>Anhänge:</strong> Dieses Formular unterstützt keine Datei-Uploads. Senden Sie Zeichnungen, 3D-Modelle oder technische Spezifikationen per E-Mail an <a href="mailto:hank@alumcasting.com">hank@alumcasting.com</a> und nennen Sie Ihr Unternehmen oder Ihre RFQ-Referenz, damit die Dateien Ihrer Anfrage zugeordnet werden können.</p>
+  <p class="rfq-note"><strong>Anfragedaten:</strong> Die übermittelten Angaben zu Name, E-Mail-Adresse, Kontaktdaten, Unternehmen, Projektqualifizierung, Projektdetails und optionaler Dateireferenz werden zur Bewertung und Beantwortung Ihrer Anfrage verwendet. Dieses Formular wird von Formspree verarbeitet, um die Übermittlung an das AlumCasting-Anfragepostfach zu ermöglichen. Eine Bestätigung der Formularannahme belegt nicht, dass die E-Mail tatsächlich zugegangen ist. Geben Sie keine sensiblen personenbezogenen Daten an, die für Ihre Anfrage nicht erforderlich sind. Fragen zur Verarbeitung Ihrer Anfragedaten können Sie an <a href="mailto:hank@alumcasting.com">hank@alumcasting.com</a> richten.</p>
+  <button type="submit">Projektanfrage senden</button>
+  <p class="rfq-status" role="status" aria-live="polite"></p>
+</form>
+<script>
+(function(){
+  function pad(value, length) {
+    var text = String(value);
+    while (text.length < length) text = '0' + text;
+    return text;
+  }
+
+  function createRfqId() {
+    if (!window.crypto || typeof window.crypto.getRandomValues !== 'function') return '';
+    var bytes = new Uint8Array(6);
+    window.crypto.getRandomValues(bytes);
+    var suffix = '';
+    for (var i = 0; i < bytes.length; i++) suffix += pad(bytes[i].toString(16), 2);
+    var now = new Date();
+    return 'RFQ-' + pad(now.getUTCFullYear(), 4) + pad(now.getUTCMonth() + 1, 2)
+      + pad(now.getUTCDate(), 2) + '-' + suffix.toUpperCase();
+  }
+
+  var f = document.querySelector('form.rfq-form');
+  if(!f || f.dataset.a3bound) return;
+  f.dataset.a3bound = "1";
+  var idField = f.querySelector('input[name="rfq_id"]');
+  var submitButton = f.querySelector('button[type="submit"]');
+  var status = f.querySelector('.rfq-status');
+  if (!idField || !submitButton || !status) return;
+
+  var pendingId = idField.value;
+  var emitted = Object.create(null);
+  var inFlight = false;
+
+  function setStatus(message, isError) {
+    status.textContent = message || '';
+    status.className = 'rfq-status' + (isError ? ' is-error' : '');
+  }
+
+  function fail(message) {
+    inFlight = false;
+    submitButton.disabled = false;
+    setStatus(message, true);
+  }
+
+  if (!/^RFQ-\d{8}-[0-9A-F]{12}$/.test(pendingId)) pendingId = createRfqId();
+  if (!pendingId) {
+    submitButton.disabled = true;
+    setStatus('Die sichere Erzeugung einer RFQ-Referenz ist in diesem Browser nicht verfügbar. Bitte senden Sie Ihre Anforderungen per E-Mail an hank@alumcasting.com.', true);
+    return;
+  }
+  idField.value = pendingId;
+
+  f.addEventListener('submit', function(e){
+    if (inFlight) {
+      e.preventDefault();
+      return;
+    }
+    if (!/^RFQ-\d{8}-[0-9A-F]{12}$/.test(pendingId)) {
+      e.preventDefault();
+      setStatus('Die RFQ-Referenz konnte nicht erzeugt werden. Bitte senden Sie Ihre Anforderungen per E-Mail an hank@alumcasting.com.', true);
+      return;
+    }
+    idField.value = pendingId;
+    inFlight = true;
+    submitButton.disabled = true;
+    setStatus('Ihre Anfrage wird übermittelt…', false);
+
+    if(typeof gtag !== 'function') {
+      e.preventDefault();
+      HTMLFormElement.prototype.submit.call(f);
+      return;
+    }
+
+    e.preventDefault();
+    var data = new FormData(f);
+    fetch(f.action, { method:'POST', body:data, headers:{'Accept':'application/json'} })
+      .then(function(r){
+        return r.json().catch(function(){ return {}; }).then(function(res){
+          return { httpOk: r.ok, body: res };
+        });
+      })
+      .then(function(result){
+        if(result.httpOk && result.body && (result.body.ok || result.body.success)){
+          if (!emitted[pendingId]) {
+            emitted[pendingId] = true;
+            try {
+              gtag('event','generate_lead', {
+                currency:'USD',
+                value:10,
+                lead_type:'rfq',
+                form_name:'contact-form',
+                form_id:'rfq-form',
+                rfq_id:pendingId
+              });
+            } catch(_){}
+          }
+          f.innerHTML = '<p class="rfq-note" style="font-size:1rem;color:#0d4a8e">'
+            + 'Vielen Dank — Ihre Anfrage wurde vom Formulardienst angenommen. Referenz: <strong>' + pendingId
+            + '</strong>. Dies bestätigt die Annahme durch den Dienst, nicht den tatsächlichen E-Mail-Zugang. Bewahren Sie diese Referenz für Rückfragen auf. Zeichnungen oder Korrekturen senden Sie bitte per E-Mail an hank@alumcasting.com.</p>';
+        } else {
+          fail('Wir konnten den Eingang dieser Anfrage nicht bestätigen. Ihre Referenz lautet ' + pendingId
+            + '. Bitte versuchen Sie es einmal erneut oder senden Sie Ihre Anforderungen per E-Mail an hank@alumcasting.com.');
+        }
+      })
+      .catch(function(){
+        fail('Das Ergebnis der Übermittlung konnte nicht bestätigt werden. Ihre Referenz lautet ' + pendingId
+          + '. Bitte versuchen Sie es einmal erneut oder senden Sie Ihre Anforderungen per E-Mail an hank@alumcasting.com.');
+      });
+  });
+})();
+</script>

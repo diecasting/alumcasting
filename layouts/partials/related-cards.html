@@ -3,18 +3,25 @@
    a card when the referenced page actually exists (skips deferred pages).
    No content text is rewritten. */ -}}
 {{- with .Params.related_services -}}
-<section class="related" aria-label="Related services">
+{{- $isGerman := eq $.Params.language "de" -}}
+{{- $isSpanish := eq $.Params.language "es" -}}
+{{- $isJapanese := eq $.Params.language "ja" -}}
+{{- $isItalian := eq $.Params.language "it" -}}
+{{- $isKorean := eq $.Params.language "ko" -}}
+<section class="related related--interior" aria-label="{{ if $isGerman }}Verwandte Leistungen{{ else if $isSpanish }}Servicios relacionados{{ else if $isJapanese }}関連サービス{{ else if $isItalian }}Servizi correlati{{ else if $isKorean }}관련 서비스{{ else }}Related services{{ end }}">
   <div class="container">
-    <h2 class="section-title">Related Services</h2>
-    <div class="card-grid">
+    <h2 class="section-title">{{ if $isGerman }}Verwandte Leistungen{{ else if $isSpanish }}Servicios relacionados{{ else if $isJapanese }}関連サービス{{ else if $isItalian }}Servizi correlati{{ else if $isKorean }}관련 서비스{{ else }}Related Services{{ end }}</h2>
+    <div class="card-grid related-grid">
       {{- range . -}}
         {{- $ref := . -}}
         {{- if (hasPrefix $ref "/") }}{{ $ref = (substr $ref 1) }}{{ end -}}
         {{- with $.Site.GetPage $ref -}}
-          <a class="card" href="{{ .RelPermalink }}">
-            <h3 class="card-title">{{ .Title }}</h3>
+          {{- $displayTitle := .Title | replaceRE "\\s*\\| AlumCasting\\s*$" "" -}}
+          <a class="card related-card" href="{{ .RelPermalink }}">
+            <span class="related-rule" aria-hidden="true"></span>
+            <h3 class="card-title">{{ $displayTitle }}</h3>
             {{- with .Description }}<p class="card-text">{{ . }}</p>{{- end -}}
-            <span class="card-link">Learn more →</span>
+            <span class="card-link">{{ if $isGerman }}Mehr erfahren →{{ else if $isSpanish }}Más información →{{ else if $isJapanese }}詳しく見る →{{ else if $isItalian }}Scopri di più →{{ else if $isKorean }}자세히 보기 →{{ else }}Learn more →{{ end }}</span>
           </a>
         {{- end -}}
       {{- end -}}

@@ -1,0 +1,155 @@
+{{- /* German global shell. Reuses the Task 1.1 markup, CSS and native
+   accessible interactions; only visible labels and verified German route
+   destinations are localized. English-only resources remain linked as the
+   documented fallback. */ -}}
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ partial "abspath.html" "/de/" }}" aria-label="AlumCasting — Startseite">
+      <img src="{{ "images/alumcasting-mark.svg" | absURL }}" alt="" aria-hidden="true" class="brand-logo" width="42" height="42">
+      <span class="brand-copy">
+        <span class="brand-name">AlumCasting</span>
+        <span class="brand-tagline">Präzisionsfertigung</span>
+      </span>
+    </a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-cb"
+           aria-label="Hauptnavigation umschalten" aria-controls="primary-navigation">
+    <label for="nav-toggle" class="nav-toggle" aria-hidden="true">
+      <span class="nav-toggle-label">Menü</span>
+      <span class="nav-toggle-icon"><span></span><span></span><span></span></span>
+    </label>
+
+    <nav id="primary-navigation" class="nav-menu" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="{{ partial "abspath.html" "/de/" }}">Startseite</a></li>
+
+        <li>
+          <details class="nav-group">
+            <summary>Leistungen <span class="caret" aria-hidden="true"></span></summary>
+            <ul class="dropdown">
+              <li><a class="dropdown-overview" href="{{ partial "abspath.html" "/de/manufacturing-capabilities/" }}">Leistungsübersicht</a></li>
+              <li><a href="{{ partial "abspath.html" "/de/services/" }}">Fertigungsleistungen</a></li>
+              <li><a href="{{ partial "abspath.html" "/de/precision-cnc-machining/" }}">Präzisions-CNC-Bearbeitung</a></li>
+              <li><a href="{{ partial "abspath.html" "/de/die-casting-tooling/" }}">Druckguss-Werkzeugbau</a></li>
+              <li><a href="{{ partial "abspath.html" "/de/surface-finishing-aluminum-magnesium-casting/" }}">Oberflächenbehandlung</a></li>
+              <li><a href="{{ partial "abspath.html" "/large-scale-5000t-aluminum-die-casting-factory-china/" }}">Prüfung großer 5000T-class Strukturgussteile</a></li>
+              <li><a href="{{ partial "abspath.html" "/high-pressure-die-casting-process-quality/" }}">HPDC-Prozess &amp; Qualität</a></li>
+            </ul>
+          </details>
+        </li>
+
+        <li>
+          <details class="nav-group">
+            <summary>Werkstoffe &amp; Verfahren <span class="caret" aria-hidden="true"></span></summary>
+            <ul class="dropdown">
+              <li><a class="dropdown-overview" href="{{ partial "abspath.html" "/de/aluminum-die-casting/" }}">Aluminium-Druckguss</a></li>
+              <li><a href="{{ partial "abspath.html" "/de/magnesium-die-casting-services/" }}">Magnesium-Druckguss</a></li>
+              <li><a href="{{ partial "abspath.html" "/zinc-die-casting-services/" }}">Zinkdruckguss</a></li>
+              <li><a href="{{ partial "abspath.html" "/semi-solid-die-casting-heat-treatable-aluminum/" }}">Halbfestguss</a></li>
+              <li><a href="{{ partial "abspath.html" "/cold-chamber-die-casting-services/" }}">Kaltkammer-Druckguss</a></li>
+              <li><a href="{{ partial "abspath.html" "/gravity-die-casting-manufacturer/" }}">Schwerkraftkokillenguss</a></li>
+              <li><a href="{{ partial "abspath.html" "/sand-casting-services/" }}">Sandguss</a></li>
+            </ul>
+          </details>
+        </li>
+
+        <li>
+          <details class="nav-group">
+            <summary>Branchen <span class="caret" aria-hidden="true"></span></summary>
+            <ul class="dropdown">
+              <li><a class="dropdown-overview" href="{{ partial "abspath.html" "/automotive-die-casting-parts/" }}">Automobil</a></li>
+              <li><a href="{{ partial "abspath.html" "/ev-battery-housing-die-casting/" }}">EV-Batteriegehäuse</a></li>
+              <li><a href="{{ partial "abspath.html" "/custom-aluminum-die-casting-for-ev-powertrain-components/" }}">EV-Antriebsstrang</a></li>
+              <li><a href="{{ partial "abspath.html" "/die-cast-aluminum-electric-motor-housing-suppliers/" }}">Motorgehäuse</a></li>
+              <li><a href="{{ partial "abspath.html" "/liquid-cooled-aluminum-cooling-plates-for-electric-vehicles/" }}">EV-Kühlplatten</a></li>
+              <li><a href="{{ partial "abspath.html" "/precision-die-casting-medical-equipment/" }}">Gießen für Medizingeräte</a></li>
+              <li><a href="{{ partial "abspath.html" "/medical-device-component-machining/" }}">Bearbeitung von Medizinkomponenten</a></li>
+              <li><a href="{{ partial "abspath.html" "/explosion-proof-aluminum-enclosures-oil-gas-industry/" }}">Öl- &amp; Gas-Ausrüstung</a></li>
+            </ul>
+          </details>
+        </li>
+
+        <li>
+          <details class="nav-group">
+            <summary>Qualität &amp; Technik <span class="caret" aria-hidden="true"></span></summary>
+            <ul class="dropdown">
+              <li><a class="dropdown-overview" href="{{ partial "abspath.html" "/porosity-control-x-ray-inspection-castings/" }}">Qualität &amp; Prüfung</a></li>
+              <li><a href="{{ partial "abspath.html" "/iatf-16949-high-tolerance-automotive-cnc-machining-supplier/" }}">IATF- &amp; PPAP-Lieferantenqualifizierung</a></li>
+              <li><a href="{{ partial "abspath.html" "/iso-14001-high-pressure-aluminium-die-casting-manufacturer/" }}">ISO-14001-Bewertung</a></li>
+              <li><a href="{{ partial "abspath.html" "/blog/" }}">Engineering-Blog</a></li>
+            </ul>
+          </details>
+        </li>
+
+        <li><a href="{{ partial "abspath.html" "/about-alumcasting-die-casting-expert/" }}">Über AlumCasting</a></li>
+        {{- partial "language-selector.html" . -}}
+        <li class="nav-cta"><a class="btn" href="{{ partial "abspath.html" "/de/contact/" }}">Angebot anfragen</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<script>
+(function () {
+  var desktop = window.matchMedia("(min-width: 1101px) and (hover: hover)");
+  document.querySelectorAll(".site-header .nav-group").forEach(function (group) {
+    var summary = group.querySelector(":scope > summary");
+    var closeTimer;
+
+    function openOnDesktop() {
+      if (desktop.matches) group.open = true;
+    }
+
+    function closeIfUnused() {
+      if (!desktop.matches) return;
+      clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(function () {
+        if (!group.matches(":hover") && !group.contains(document.activeElement)) {
+          group.open = false;
+        }
+      }, 120);
+    }
+
+    group.addEventListener("pointerenter", openOnDesktop);
+    group.addEventListener("pointerleave", closeIfUnused);
+    group.addEventListener("focusin", openOnDesktop);
+    group.addEventListener("focusout", closeIfUnused);
+    summary.addEventListener("click", function (event) {
+      if (desktop.matches) {
+        event.preventDefault();
+        group.open = true;
+      }
+    });
+  });
+
+  var languageSelector = document.querySelector(".site-header .language-selector");
+  if (languageSelector) {
+    var languageSummary = languageSelector.querySelector(":scope > summary");
+    var mobileToggle = document.querySelector("#nav-toggle");
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && languageSelector.open) {
+        languageSelector.open = false;
+        if (languageSummary) languageSummary.focus();
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      if (languageSelector.open && !languageSelector.contains(event.target)) {
+        languageSelector.open = false;
+      }
+    });
+
+    languageSelector.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        languageSelector.open = false;
+      });
+    });
+
+    if (mobileToggle) {
+      mobileToggle.addEventListener("change", function () {
+        if (!mobileToggle.checked) languageSelector.open = false;
+      });
+    }
+  }
+})();
+</script>

@@ -1,0 +1,14 @@
+{{- $lang := .Params.language -}}
+{{- $root := index hugo.Data.i18n $lang -}}
+{{- $ui := $root.ui -}}
+{{- $f := $root.footer -}}
+<footer class="site-footer">
+  <div class="container footer-intro">
+    <div><p class="footer-kicker">AlumCasting</p><p class="footer-about">{{ $f.about }}</p></div>
+    <a class="btn btn-light footer-cta" href="{{ partial "abspath.html" (printf "/%s/contact/" $lang) }}">{{ $f.cta }}</a>
+  </div>
+  <nav class="container footer-grid" aria-label="{{ $f.aria }}">
+    <div class="footer-col"><p class="footer-title">{{ $f.title }}</p><ul>{{ range $ui.nav }}<li><a href="{{ partial "abspath.html" .url }}">{{ .label }}</a></li>{{ end }}</ul></div>
+  </nav>
+  <div class="footer-bottom"><div class="container"><p>{{ $f.legal }}</p><p class="footer-legal"><a href="{{ partial "abspath.html" (printf "/%s/" $lang) }}">{{ $ui.home }}</a> · <a href="{{ partial "abspath.html" (printf "/%s/contact/" $lang) }}">{{ (index $ui.nav (sub (len $ui.nav) 1)).label }}</a></p></div></div>
+</footer>

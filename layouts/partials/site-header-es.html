@@ -1,0 +1,130 @@
+{{- /* Spanish global shell. Reuses the existing accessible shell and links
+   Spanish pairs where complete; untranslated resources remain English fallback. */ -}}
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ partial "abspath.html" "/es/" }}" aria-label="AlumCasting — Inicio">
+      <img src="{{ "images/alumcasting-mark.svg" | absURL }}" alt="" aria-hidden="true" class="brand-logo" width="42" height="42">
+      <span class="brand-copy">
+        <span class="brand-name">AlumCasting</span>
+        <span class="brand-tagline">Fabricación de precisión</span>
+      </span>
+    </a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-cb"
+           aria-label="Alternar navegación principal" aria-controls="primary-navigation">
+    <label for="nav-toggle" class="nav-toggle" aria-hidden="true">
+      <span class="nav-toggle-label">Menú</span>
+      <span class="nav-toggle-icon"><span></span><span></span><span></span></span>
+    </label>
+
+    <nav id="primary-navigation" class="nav-menu" aria-label="Navegación principal">
+      <ul>
+        <li><a href="{{ partial "abspath.html" "/es/" }}">Inicio</a></li>
+        <li>
+          <details class="nav-group">
+            <summary>Capacidades <span class="caret" aria-hidden="true"></span></summary>
+            <ul class="dropdown">
+              <li><a class="dropdown-overview" href="{{ partial "abspath.html" "/es/manufacturing-capabilities/" }}">Resumen de capacidades</a></li>
+              <li><a href="{{ partial "abspath.html" "/es/services/" }}">Servicios de fabricación</a></li>
+              <li><a href="{{ partial "abspath.html" "/es/precision-cnc-machining/" }}">Mecanizado CNC de precisión</a></li>
+              <li><a href="{{ partial "abspath.html" "/es/die-casting-tooling/" }}">Utillaje para fundición a presión</a></li>
+              <li><a href="{{ partial "abspath.html" "/es/surface-finishing-aluminum-magnesium-casting/" }}">Acabado superficial</a></li>
+              <li><a href="{{ partial "abspath.html" "/large-scale-5000t-aluminum-die-casting-factory-china/" }}">Revisión de piezas estructurales clase 5000T</a></li>
+              <li><a href="{{ partial "abspath.html" "/high-pressure-die-casting-process-quality/" }}">Proceso y calidad HPDC</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details class="nav-group">
+            <summary>Materiales y procesos <span class="caret" aria-hidden="true"></span></summary>
+            <ul class="dropdown">
+              <li><a class="dropdown-overview" href="{{ partial "abspath.html" "/es/aluminum-die-casting/" }}">Fundición a presión de aluminio</a></li>
+              <li><a href="{{ partial "abspath.html" "/es/magnesium-die-casting-services/" }}">Fundición a presión de magnesio</a></li>
+              <li><a href="{{ partial "abspath.html" "/zinc-die-casting-services/" }}">Fundición a presión de zinc</a></li>
+              <li><a href="{{ partial "abspath.html" "/semi-solid-die-casting-heat-treatable-aluminum/" }}">Fundición de metal semisólido (SSM)</a></li>
+              <li><a href="{{ partial "abspath.html" "/cold-chamber-die-casting-services/" }}">Fundición a presión en cámara fría</a></li>
+              <li><a href="{{ partial "abspath.html" "/gravity-die-casting-manufacturer/" }}">Fundición por gravedad en molde permanente</a></li>
+              <li><a href="{{ partial "abspath.html" "/sand-casting-services/" }}">Fundición en arena</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details class="nav-group">
+            <summary>Sectores <span class="caret" aria-hidden="true"></span></summary>
+            <ul class="dropdown">
+              <li><a class="dropdown-overview" href="{{ partial "abspath.html" "/automotive-die-casting-parts/" }}">Automoción</a></li>
+              <li><a href="{{ partial "abspath.html" "/ev-battery-housing-die-casting/" }}">Carcasas de batería EV</a></li>
+              <li><a href="{{ partial "abspath.html" "/custom-aluminum-die-casting-for-ev-powertrain-components/" }}">Tren motriz EV</a></li>
+              <li><a href="{{ partial "abspath.html" "/die-cast-aluminum-electric-motor-housing-suppliers/" }}">Carcasas de motor</a></li>
+              <li><a href="{{ partial "abspath.html" "/liquid-cooled-aluminum-cooling-plates-for-electric-vehicles/" }}">Placas de refrigeración EV</a></li>
+              <li><a href="{{ partial "abspath.html" "/precision-die-casting-medical-equipment/" }}">Fundición para equipos médicos</a></li>
+              <li><a href="{{ partial "abspath.html" "/medical-device-component-machining/" }}">Mecanizado de componentes médicos</a></li>
+              <li><a href="{{ partial "abspath.html" "/explosion-proof-aluminum-enclosures-oil-gas-industry/" }}">Equipos para petróleo y gas</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details class="nav-group">
+            <summary>Calidad e ingeniería <span class="caret" aria-hidden="true"></span></summary>
+            <ul class="dropdown">
+              <li><a class="dropdown-overview" href="{{ partial "abspath.html" "/porosity-control-x-ray-inspection-castings/" }}">Calidad e inspección</a></li>
+              <li><a href="{{ partial "abspath.html" "/iatf-16949-high-tolerance-automotive-cnc-machining-supplier/" }}">Cualificación de proveedores IATF y PPAP</a></li>
+              <li><a href="{{ partial "abspath.html" "/iso-14001-high-pressure-aluminium-die-casting-manufacturer/" }}">Evaluación ISO 14001</a></li>
+              <li><a href="{{ partial "abspath.html" "/blog/" }}">Blog de ingeniería</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="{{ partial "abspath.html" "/about-alumcasting-die-casting-expert/" }}">Sobre AlumCasting</a></li>
+        {{- partial "language-selector.html" . -}}
+        <li class="nav-cta"><a class="btn" href="{{ partial "abspath.html" "/es/contact/" }}">Solicitar cotización</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<script>
+(function () {
+  var desktop = window.matchMedia("(min-width: 1101px) and (hover: hover)");
+  document.querySelectorAll(".site-header .nav-group").forEach(function (group) {
+    var summary = group.querySelector(":scope > summary");
+    var closeTimer;
+    function openOnDesktop() { if (desktop.matches) group.open = true; }
+    function closeIfUnused() {
+      if (!desktop.matches) return;
+      clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(function () {
+        if (!group.matches(":hover") && !group.contains(document.activeElement)) group.open = false;
+      }, 120);
+    }
+    group.addEventListener("pointerenter", openOnDesktop);
+    group.addEventListener("pointerleave", closeIfUnused);
+    group.addEventListener("focusin", openOnDesktop);
+    group.addEventListener("focusout", closeIfUnused);
+    summary.addEventListener("click", function (event) {
+      if (desktop.matches) { event.preventDefault(); group.open = true; }
+    });
+  });
+
+  var languageSelector = document.querySelector(".site-header .language-selector");
+  if (languageSelector) {
+    var languageSummary = languageSelector.querySelector(":scope > summary");
+    var mobileToggle = document.querySelector("#nav-toggle");
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && languageSelector.open) {
+        languageSelector.open = false;
+        if (languageSummary) languageSummary.focus();
+      }
+    });
+    document.addEventListener("click", function (event) {
+      if (languageSelector.open && !languageSelector.contains(event.target)) languageSelector.open = false;
+    });
+    languageSelector.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () { languageSelector.open = false; });
+    });
+    if (mobileToggle) {
+      mobileToggle.addEventListener("change", function () {
+        if (!mobileToggle.checked) languageSelector.open = false;
+      });
+    }
+  }
+})();
+</script>

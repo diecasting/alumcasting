@@ -1,23 +1,36 @@
-{{- /* P.4.7 WORDPRESS_UX_UI_PARITY_REBUILD — footer.
-   Column structure mirrors the live alumcasting.com footer
-   (Capabilities / Industries / Materials / Engineering). Only REAL existing
-   routes are linked; no invented company facts. */ -}}
+{{- /* Task 1.1 — unified global footer aligned to the Task 0.4 IA.
+   Only existing English routes are linked. The existing legal/brand
+   attribution is retained; no new company claim is introduced. */ -}}
 <footer class="site-footer">
-  <div class="container footer-grid">
-    <div class="footer-col">
-      <p class="footer-title">AlumCasting</p>
-      <p class="footer-about">Kingship (Dongguan) Precision Manufacturing Co., Ltd. — integrated aluminum &amp; magnesium die casting, semi-solid casting, precision CNC machining and tooling for automotive, EV and industrial components.</p>
+  <div class="container footer-intro">
+    <div>
+      <p class="footer-kicker">AlumCasting</p>
+      <p class="footer-about">AlumCasting is the website brand of Kingship (Dongguan) Precision Manufacturing Co., Ltd. — integrated aluminum &amp; magnesium die casting, semi-solid casting, precision CNC machining and tooling for automotive, EV and industrial components.</p>
     </div>
+    <a class="btn btn-light footer-cta" href="{{ partial "abspath.html" "/contact/" }}">Contact / Request a Quote</a>
+  </div>
 
+  <nav class="container footer-grid" aria-label="Footer navigation">
     <div class="footer-col">
       <p class="footer-title">Capabilities</p>
       <ul>
+        <li><a href="{{ partial "abspath.html" "/manufacturing-capabilities/" }}">Manufacturing Capabilities</a></li>
+        <li><a href="{{ partial "abspath.html" "/services/" }}">Manufacturing Services</a></li>
+        <li><a href="{{ partial "abspath.html" "/precision-cnc-machining/" }}">Precision CNC Machining</a></li>
+        <li><a href="{{ partial "abspath.html" "/die-casting-tooling/" }}">Die Casting Tooling</a></li>
+        <li><a href="{{ partial "abspath.html" "/surface-finishing-aluminum-magnesium-casting/" }}">Surface Finishing</a></li>
+        <li><a href="{{ partial "abspath.html" "/large-scale-5000t-aluminum-die-casting-factory-china/" }}">Large-Scale 5000T-class Review</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-title">Materials &amp; Processes</p>
+      <ul>
         <li><a href="{{ partial "abspath.html" "/aluminum-die-casting/" }}">Aluminum Die Casting</a></li>
         <li><a href="{{ partial "abspath.html" "/magnesium-die-casting-services/" }}">Magnesium Die Casting</a></li>
+        <li><a href="{{ partial "abspath.html" "/zinc-die-casting-services/" }}">Zinc Die Casting</a></li>
         <li><a href="{{ partial "abspath.html" "/semi-solid-die-casting-heat-treatable-aluminum/" }}">Semi-Solid Casting</a></li>
-        <li><a href="{{ partial "abspath.html" "/die-casting-tooling/" }}">Die Casting Tooling</a></li>
-        <li><a href="{{ partial "abspath.html" "/precision-cnc-machining/" }}">Precision CNC Machining</a></li>
-        <li><a href="{{ partial "abspath.html" "/surface-finishing-aluminum-magnesium-casting/" }}">Surface Finishing</a></li>
+        <li><a href="{{ partial "abspath.html" "/high-pressure-die-casting-process-quality/" }}">HPDC Process &amp; Quality</a></li>
       </ul>
     </div>
 
@@ -25,38 +38,35 @@
       <p class="footer-title">Industries</p>
       <ul>
         <li><a href="{{ partial "abspath.html" "/automotive-die-casting-parts/" }}">Automotive Parts</a></li>
-        <li><a href="{{ partial "abspath.html" "/ev-battery-housing-die-casting/" }}">EV Components</a></li>
-        <li><a href="{{ partial "abspath.html" "/medical-device-component-machining/" }}">Medical Components</a></li>
+        <li><a href="{{ partial "abspath.html" "/ev-battery-housing-die-casting/" }}">EV Battery Housings</a></li>
         <li><a href="{{ partial "abspath.html" "/custom-aluminum-die-casting-for-ev-powertrain-components/" }}">EV Powertrain</a></li>
         <li><a href="{{ partial "abspath.html" "/die-cast-aluminum-electric-motor-housing-suppliers/" }}">Motor Housings</a></li>
+        <li><a href="{{ partial "abspath.html" "/medical-device-component-machining/" }}">Medical Equipment</a></li>
       </ul>
     </div>
 
     <div class="footer-col">
-      <p class="footer-title">Materials</p>
+      <p class="footer-title">Quality &amp; Engineering</p>
       <ul>
-        <li><a href="{{ partial "abspath.html" "/aluminum-die-casting/" }}">Aluminum Alloys</a></li>
-        <li><a href="{{ partial "abspath.html" "/magnesium-die-casting-services/" }}">Magnesium Alloys</a></li>
-        <li><a href="{{ partial "abspath.html" "/semi-solid-die-casting-heat-treatable-aluminum/" }}">Semi-Solid Casting</a></li>
-        <li><a href="{{ partial "abspath.html" "/surface-finishing-aluminum-magnesium-casting/" }}">Surface Treatment</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-col">
-      <p class="footer-title">Engineering</p>
-      <ul>
+        <li><a href="{{ partial "abspath.html" "/porosity-control-x-ray-inspection-castings/" }}">Quality &amp; Inspection</a></li>
+        <li><a href="{{ partial "abspath.html" "/iatf-16949-high-tolerance-automotive-cnc-machining-supplier/" }}">IATF Supplier Qualification</a></li>
+        <li><a href="{{ partial "abspath.html" "/iso-14001-high-pressure-aluminium-die-casting-manufacturer/" }}">ISO 14001 Evaluation</a></li>
         <li><a href="{{ partial "abspath.html" "/blog/" }}">Engineering Blog</a></li>
-        <li><a href="{{ partial "abspath.html" "/porosity-control-x-ray-inspection-castings/" }}">X-Ray &amp; Porosity</a></li>
-        <li><a href="{{ partial "abspath.html" "/high-pressure-die-casting-process-quality/" }}">HPDC Process Quality</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-title">Company</p>
+      <ul>
         <li><a href="{{ partial "abspath.html" "/about-alumcasting-die-casting-expert/" }}">About AlumCasting</a></li>
         <li><a href="{{ partial "abspath.html" "/contact/" }}">Contact / RFQ</a></li>
       </ul>
     </div>
-  </div>
+  </nav>
 
   <div class="footer-bottom">
     <div class="container">
-      <p>© {{ now.Year }} Kingship (Dongguan) Precision Manufacturing Co., Ltd. — AlumCasting. All rights reserved.</p>
+      <p>© {{ now.Year }} Kingship (Dongguan) Precision Manufacturing Co., Ltd. — website brand: AlumCasting. All rights reserved.</p>
       <p class="footer-legal"><a href="{{ partial "abspath.html" "/" }}">Home</a> · <a href="{{ partial "abspath.html" "/contact/" }}">Contact</a> · <a href="{{ partial "abspath.html" "/blog/" }}">Blog</a></p>
     </div>
   </div>

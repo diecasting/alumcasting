@@ -1,11 +1,16 @@
 {{- /* S.6-C.4-P.4 — final CTA band. Reused on all interior pages.
    Skipped on the contact page itself (it already has the RFQ form). */ -}}
-{{- if and .Params.cta (ne .RelPermalink "/contact/") -}}
-<section class="cta-band" aria-label="Request a quote">
+{{- $isGerman := eq .Params.language "de" -}}
+{{- $isSpanish := eq .Params.language "es" -}}
+{{- $isJapanese := eq .Params.language "ja" -}}
+{{- $isItalian := eq .Params.language "it" -}}
+{{- $isKorean := eq .Params.language "ko" -}}
+{{- if and .Params.cta (not (in (slice "/contact/" "/de/contact/" "/es/contact/" "/ja/contact/" "/it/contact/" "/ko/contact/") .RelPermalink)) -}}
+<section class="cta-band" aria-label="{{ if $isGerman }}Angebot anfragen{{ else if $isSpanish }}Solicitar una cotización{{ else if $isJapanese }}見積りを依頼{{ else if $isItalian }}Richiedi un preventivo{{ else if $isKorean }}견적 요청{{ else }}Request a quote{{ end }}">
   <div class="container cta-inner">
     <div>
-      <h2 class="cta-title">Ready to start your project?</h2>
-      <p class="cta-sub">Talk to AlumCasting engineers about your casting, machining and tooling requirements.</p>
+      <h2 class="cta-title">{{ if $isGerman }}Bereit, Ihr Projekt zu starten?{{ else if $isSpanish }}¿Listo para iniciar su proyecto?{{ else if $isJapanese }}プロジェクトの検討を始めますか？{{ else if $isItalian }}Pronto a iniziare il progetto?{{ else if $isKorean }}프로젝트 검토를 시작하시겠습니까?{{ else }}Ready to start your project?{{ end }}</h2>
+      <p class="cta-sub">{{ if $isGerman }}Sprechen Sie mit den Ingenieuren von AlumCasting über Ihre Anforderungen an Guss, Bearbeitung und Werkzeugbau.{{ else if $isSpanish }}Hable con los ingenieros de AlumCasting sobre sus requisitos de fundición, mecanizado y utillaje.{{ else if $isJapanese }}鋳造、加工、金型の要件をAlumCastingの技術担当までお知らせください。{{ else if $isItalian }}Illustra a AlumCasting i requisiti di fusione, lavorazione e attrezzature.{{ else if $isKorean }}주조, 가공과 금형 요구사항을 AlumCasting 기술 담당에 알려 주십시오.{{ else }}Talk to AlumCasting engineers about your casting, machining and tooling requirements.{{ end }}</p>
     </div>
     <a class="btn btn-accent btn-lg" href="{{ partial "abspath.html" .Params.cta_url }}">{{ .Params.cta }}</a>
   </div>

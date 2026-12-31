@@ -1,0 +1,16 @@
+{{- /* Emit reciprocal alternates only for complete, indexable EN/DE/ES pages
+   registered in the central language navigation. Korean review-pending pages
+   are intentionally excluded. */ -}}
+{{- $current := strings.TrimPrefix "/alumcasting" (.RelPermalink | default "/") -}}
+{{- $data := hugo.Data.language_navigation -}}
+{{- range $route := $data.routes -}}
+  {{- $en := index $route "en" -}}
+  {{- $de := index $route "de" -}}
+  {{- $es := index $route "es" -}}
+  {{- if and $en $de $es (or (eq $current $en) (eq $current $de) (eq $current $es)) -}}
+<link rel="alternate" hreflang="en" href="{{ partial "produrl.html" $en }}">
+<link rel="alternate" hreflang="de" href="{{ partial "produrl.html" $de }}">
+<link rel="alternate" hreflang="es" href="{{ partial "produrl.html" $es }}">
+<link rel="alternate" hreflang="x-default" href="{{ partial "produrl.html" $en }}">
+  {{- end -}}
+{{- end -}}

@@ -1,0 +1,35 @@
+{{ define "main" }}
+<main class="home home--redesigned" id="main">
+  <section class="hero-band home-hero" aria-label="AlumCasting fundición a presión de aluminio">
+    {{- $hero := resources.Get "images/hero-bg.webp" -}}
+    {{- $hero640 := $hero.Resize "640x webp q82" -}}
+    {{- $hero960 := $hero.Resize "960x webp q82" -}}
+    {{- $hero1280 := $hero.Resize "1280x webp q82" -}}
+    {{- $hero1920 := $hero.Resize "1920x webp q82" -}}
+    <div class="hero-layout">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Fundición a presión de aluminio · HPDC · Mecanizado CNC</span>
+        <h1>{{ .Title }}</h1>
+        {{- with .Description }}<p class="lede">{{ . }}</p>{{- end }}
+        <div class="hero-cta">
+          <a class="btn btn-accent btn-lg" href="{{ partial "abspath.html" "/es/contact/" }}">Solicitar revisión gratuita del plano</a>
+          <a class="btn btn-light btn-lg" href="{{ partial "abspath.html" "/es/manufacturing-capabilities/" }}">Ver capacidades</a>
+        </div>
+        <div class="hero-trust" aria-label="Capacidades de proceso">
+          <span class="badge">HPDC</span>
+          <span class="badge">Mecanizado CNC</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img class="hero-bg" src="{{ $hero1920.RelPermalink }}"
+             srcset="{{ $hero640.RelPermalink }} 640w, {{ $hero960.RelPermalink }} 960w, {{ $hero1280.RelPermalink }} 1280w, {{ $hero1920.RelPermalink }} 1920w"
+             sizes="(max-width: 900px) 100vw, 48vw" width="1920" height="1080"
+             alt="" aria-hidden="true" decoding="async" fetchpriority="high">
+        <span class="hero-visual-rule" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+  {{ partial "home-sections-es.html" . }}
+  {{- partial "cta-band.html" . -}}
+</main>
+{{ end }}

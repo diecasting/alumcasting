@@ -1,0 +1,117 @@
+locales:
+  - code: en
+    label: English
+    short: EN
+    status: available
+    landing: /
+    fallback_note: (start page)
+  - code: de
+    label: Deutsch
+    short: DE
+    status: available
+    landing: /de/
+    fallback_note: (Startseite)
+  - code: es
+    label: Español
+    short: ES
+    status: available
+    landing: /es/
+    fallback_note: (página de inicio)
+  - code: it
+    label: Italiano
+    short: IT
+    status: available_review_pending
+    landing: /it/
+    fallback_note: "(pagina iniziale)"
+  - code: ko
+    label: 한국어
+    short: KO
+    status: available_review_pending
+    landing: /ko/
+    fallback_note: (시작 페이지)
+  - code: fr
+    label: Français
+    short: FR
+    status: unavailable
+    landing: ""
+    fallback_note: ""
+  - code: pt
+    label: Português
+    short: PT
+    status: unavailable
+    landing: ""
+    fallback_note: ""
+  - code: ja
+    label: 日本語
+    short: JA
+    status: available_review_pending
+    landing: /ja/
+    fallback_note: "（ホーム）"
+
+# Only route pairs whose destinations exist in the generated AlumCasting site
+# belong here. Korean destinations remain noindex/review-pending but are valid
+# navigation destinations.
+routes:
+  - key: home
+    en: /
+    de: /de/
+    es: /es/
+    it: /it/
+    ja: /ja/
+    ko: /ko/
+  - key: manufacturing-capabilities
+    en: /manufacturing-capabilities/
+    de: /de/manufacturing-capabilities/
+    es: /es/manufacturing-capabilities/
+    it: /it/manufacturing-capabilities/
+    ja: /ja/manufacturing-capabilities/
+    ko: /ko/manufacturing-capabilities/
+  - key: aluminum-die-casting
+    en: /aluminum-die-casting/
+    de: /de/aluminum-die-casting/
+    es: /es/aluminum-die-casting/
+    it: /it/aluminum-die-casting/
+    ja: /ja/aluminum-die-casting/
+    ko: /ko/aluminum-die-casting/
+  - key: magnesium-die-casting-services
+    en: /magnesium-die-casting-services/
+    de: /de/magnesium-die-casting-services/
+    es: /es/magnesium-die-casting-services/
+    it: /it/magnesium-die-casting-services/
+    ja: /ja/magnesium-die-casting-services/
+    ko: /ko/magnesium-die-casting-services/
+  - key: precision-cnc-machining
+    en: /precision-cnc-machining/
+    de: /de/precision-cnc-machining/
+    es: /es/precision-cnc-machining/
+    it: /it/precision-cnc-machining/
+    ja: /ja/precision-cnc-machining/
+    ko: /ko/precision-cnc-machining/
+  - key: die-casting-tooling
+    en: /die-casting-tooling/
+    de: /de/die-casting-tooling/
+    es: /es/die-casting-tooling/
+    it: /it/die-casting-tooling/
+    ja: /ja/die-casting-tooling/
+    ko: /ko/die-casting-tooling/
+  - key: surface-finishing-aluminum-magnesium-casting
+    en: /surface-finishing-aluminum-magnesium-casting/
+    de: /de/surface-finishing-aluminum-magnesium-casting/
+    es: /es/surface-finishing-aluminum-magnesium-casting/
+    it: /it/surface-finishing-aluminum-magnesium-casting/
+    ja: /ja/surface-finishing-aluminum-magnesium-casting/
+    ko: /ko/surface-finishing-aluminum-magnesium-casting/
+  - key: services
+    en: /services/
+    de: /de/services/
+    es: /es/services/
+    it: /it/services/
+    ja: /ja/services/
+    ko: /ko/services/
+  - key: contact
+    en: /contact/
+    de: /de/contact/
+    es: /es/contact/
+    it: /it/contact/
+    ja: /ja/contact/
+    ko: /ko/contact/

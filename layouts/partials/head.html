@@ -9,6 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ .Title }}</title>
 <link rel="canonical" href="{{ partial "produrl.html" .RelPermalink }}">
+{{- partial "hreflang.html" . -}}
 {{- if hugo.IsProduction }}
   {{- with .Params.robots }}<meta name="robots" content="{{ . }}">
   {{- end -}}
@@ -19,7 +20,7 @@
 {{- end -}}
 {{- /* OpenGraph */ -}}
 <meta property="og:type" content="website">
-<meta property="og:locale" content="{{ if eq .Params.language "ko" }}ko_KR{{ else }}en_US{{ end }}">
+<meta property="og:locale" content="{{ if eq .Params.language "ja" }}ja_JP{{ else if eq .Params.language "it" }}it_IT{{ else if eq .Params.language "ko" }}ko_KR{{ else if eq .Params.language "de" }}de_DE{{ else if eq .Params.language "es" }}es_ES{{ else }}en_US{{ end }}">
 <meta property="og:site_name" content="{{ .Site.Title }}">
 <meta property="og:title" content="{{ .Title }}">
 {{- with .Description }}<meta property="og:description" content="{{ . }}">{{ end -}}

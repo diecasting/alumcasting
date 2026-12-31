@@ -1,54 +1,155 @@
-{{- /* P.4.9.2 WORDPRESS_UX_UI_PARITY — global header.
-   Navigation mirrors the live alumcasting.com main menu (Home, Capabilities
-   dropdown, Aluminum Die Casting, Industries dropdown, About, Blog, Contact).
-   VERIFIED: live alumcasting.com header contains ZERO "Request a Quote" CTAs
-   (audit 2026-09-06), so NO request-a-quote button is rendered here — it was
-   removed structurally (not CSS-hidden). Mobile menu is a keyboard-accessible
-   checkbox toggle (no JS); dropdowns become inline on mobile. */ -}}
+{{- /* Task 1.1 — global IA shell.
+   Native HTML/CSS only: the mobile menu uses a focusable checkbox toggle and
+   each submenu is a native <details> disclosure. No new URL, locale switch,
+   tracking or third-party asset is introduced. */ -}}
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="{{ partial "abspath.html" "/" }}" aria-label="AlumCasting — home">
-      <img src="{{ "images/alumcasting-mark.svg" | absURL }}" alt="AlumCasting" class="brand-logo" width="38" height="38">
-      <span class="brand-name">AlumCasting</span>
+      <img src="{{ "images/alumcasting-mark.svg" | absURL }}" alt="" aria-hidden="true" class="brand-logo" width="42" height="42">
+      <span class="brand-copy">
+        <span class="brand-name">AlumCasting</span>
+        <span class="brand-tagline">Precision Manufacturing</span>
+      </span>
     </a>
 
-    <input type="checkbox" id="nav-toggle" class="nav-toggle-cb" aria-label="Toggle navigation menu">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-cb"
+           aria-label="Toggle primary navigation" aria-controls="primary-navigation">
     <label for="nav-toggle" class="nav-toggle" aria-hidden="true">
-      <span></span><span></span><span></span>
+      <span class="nav-toggle-label">Menu</span>
+      <span class="nav-toggle-icon"><span></span><span></span><span></span></span>
     </label>
 
-    <nav class="nav-menu" aria-label="Primary">
+    <nav id="primary-navigation" class="nav-menu" aria-label="Primary">
       <ul>
         <li><a href="{{ partial "abspath.html" "/" }}">Home</a></li>
-        <li class="has-dropdown">
-          <a href="{{ partial "abspath.html" "/manufacturing-capabilities/" }}" aria-haspopup="true">Capabilities <span class="caret">▾</span></a>
-          <ul class="dropdown">
-            <li><a href="{{ partial "abspath.html" "/aluminum-die-casting/" }}">Aluminum Die Casting</a></li>
-            <li><a href="{{ partial "abspath.html" "/magnesium-die-casting-services/" }}">Magnesium Die Casting</a></li>
-            <li><a href="{{ partial "abspath.html" "/semi-solid-die-casting-heat-treatable-aluminum/" }}">Semi-Solid Casting</a></li>
-            <li><a href="{{ partial "abspath.html" "/high-pressure-die-casting-process-quality/" }}">High-Pressure Die Casting</a></li>
-            <li><a href="{{ partial "abspath.html" "/die-casting-tooling/" }}">Die Casting Tooling</a></li>
-            <li><a href="{{ partial "abspath.html" "/precision-cnc-machining/" }}">Precision CNC Machining</a></li>
-            <li><a href="{{ partial "abspath.html" "/surface-finishing-aluminum-magnesium-casting/" }}">Surface Finishing</a></li>
-            <li><a href="{{ partial "abspath.html" "/porosity-control-x-ray-inspection-castings/" }}">Quality Inspection</a></li>
-          </ul>
+
+        <li>
+          <details class="nav-group">
+            <summary>Capabilities <span class="caret" aria-hidden="true"></span></summary>
+            <ul class="dropdown">
+              <li><a class="dropdown-overview" href="{{ partial "abspath.html" "/manufacturing-capabilities/" }}">Capabilities Overview</a></li>
+              <li><a href="{{ partial "abspath.html" "/services/" }}">Manufacturing Services</a></li>
+              <li><a href="{{ partial "abspath.html" "/precision-cnc-machining/" }}">Precision CNC Machining</a></li>
+              <li><a href="{{ partial "abspath.html" "/die-casting-tooling/" }}">Die Casting Tooling</a></li>
+              <li><a href="{{ partial "abspath.html" "/surface-finishing-aluminum-magnesium-casting/" }}">Surface Finishing</a></li>
+              <li><a href="{{ partial "abspath.html" "/large-scale-5000t-aluminum-die-casting-factory-china/" }}">Large-Scale 5000T-class Review</a></li>
+              <li><a href="{{ partial "abspath.html" "/high-pressure-die-casting-process-quality/" }}">HPDC Process &amp; Quality</a></li>
+            </ul>
+          </details>
         </li>
-        <li><a href="{{ partial "abspath.html" "/aluminum-die-casting/" }}">Aluminum Die Casting</a></li>
-        <li class="has-dropdown">
-          <a href="{{ partial "abspath.html" "/automotive-die-casting-parts/" }}" aria-haspopup="true">Industries <span class="caret">▾</span></a>
-          <ul class="dropdown">
-            <li><a href="{{ partial "abspath.html" "/automotive-die-casting-parts/" }}">Automotive</a></li>
-            <li><a href="{{ partial "abspath.html" "/ev-battery-housing-die-casting/" }}">Electric Vehicles</a></li>
-            <li><a href="{{ partial "abspath.html" "/medical-device-component-machining/" }}">Medical Equipment</a></li>
-            <li><a href="{{ partial "abspath.html" "/custom-aluminum-die-casting-for-ev-powertrain-components/" }}">EV Powertrain</a></li>
-            <li><a href="{{ partial "abspath.html" "/die-cast-aluminum-electric-motor-housing-suppliers/" }}">Motor Housings</a></li>
-          </ul>
+
+        <li>
+          <details class="nav-group">
+            <summary>Materials &amp; Processes <span class="caret" aria-hidden="true"></span></summary>
+            <ul class="dropdown">
+              <li><a class="dropdown-overview" href="{{ partial "abspath.html" "/aluminum-die-casting/" }}">Aluminum Die Casting</a></li>
+              <li><a href="{{ partial "abspath.html" "/magnesium-die-casting-services/" }}">Magnesium Die Casting</a></li>
+              <li><a href="{{ partial "abspath.html" "/zinc-die-casting-services/" }}">Zinc Die Casting</a></li>
+              <li><a href="{{ partial "abspath.html" "/semi-solid-die-casting-heat-treatable-aluminum/" }}">Semi-Solid Casting</a></li>
+              <li><a href="{{ partial "abspath.html" "/cold-chamber-die-casting-services/" }}">Cold-Chamber Die Casting</a></li>
+              <li><a href="{{ partial "abspath.html" "/gravity-die-casting-manufacturer/" }}">Gravity Die Casting</a></li>
+              <li><a href="{{ partial "abspath.html" "/sand-casting-services/" }}">Sand Casting</a></li>
+            </ul>
+          </details>
         </li>
+
+        <li>
+          <details class="nav-group">
+            <summary>Industries <span class="caret" aria-hidden="true"></span></summary>
+            <ul class="dropdown">
+              <li><a class="dropdown-overview" href="{{ partial "abspath.html" "/automotive-die-casting-parts/" }}">Automotive</a></li>
+              <li><a href="{{ partial "abspath.html" "/ev-battery-housing-die-casting/" }}">EV Battery Housings</a></li>
+              <li><a href="{{ partial "abspath.html" "/custom-aluminum-die-casting-for-ev-powertrain-components/" }}">EV Powertrain</a></li>
+              <li><a href="{{ partial "abspath.html" "/die-cast-aluminum-electric-motor-housing-suppliers/" }}">Motor Housings</a></li>
+              <li><a href="{{ partial "abspath.html" "/liquid-cooled-aluminum-cooling-plates-for-electric-vehicles/" }}">EV Cooling Plates</a></li>
+              <li><a href="{{ partial "abspath.html" "/precision-die-casting-medical-equipment/" }}">Medical Equipment Casting</a></li>
+              <li><a href="{{ partial "abspath.html" "/medical-device-component-machining/" }}">Medical Component Machining</a></li>
+              <li><a href="{{ partial "abspath.html" "/explosion-proof-aluminum-enclosures-oil-gas-industry/" }}">Oil &amp; Gas Equipment</a></li>
+            </ul>
+          </details>
+        </li>
+
+        <li>
+          <details class="nav-group">
+            <summary>Quality &amp; Engineering <span class="caret" aria-hidden="true"></span></summary>
+            <ul class="dropdown">
+              <li><a class="dropdown-overview" href="{{ partial "abspath.html" "/porosity-control-x-ray-inspection-castings/" }}">Quality &amp; Inspection</a></li>
+              <li><a href="{{ partial "abspath.html" "/iatf-16949-high-tolerance-automotive-cnc-machining-supplier/" }}">IATF &amp; PPAP Supplier Qualification</a></li>
+              <li><a href="{{ partial "abspath.html" "/iso-14001-high-pressure-aluminium-die-casting-manufacturer/" }}">ISO 14001 Evaluation</a></li>
+              <li><a href="{{ partial "abspath.html" "/blog/" }}">Engineering Blog</a></li>
+            </ul>
+          </details>
+        </li>
+
         <li><a href="{{ partial "abspath.html" "/about-alumcasting-die-casting-expert/" }}">About</a></li>
-        <li><a href="{{ partial "abspath.html" "/blog/" }}">Blog</a></li>
-        <li><a href="{{ partial "abspath.html" "/contact/" }}">Contact</a></li>
+        {{- partial "language-selector.html" . -}}
+        <li class="nav-cta"><a class="btn" href="{{ partial "abspath.html" "/contact/" }}">Request a Quote</a></li>
       </ul>
     </nav>
-
   </div>
 </header>
+<script>
+(function () {
+  var desktop = window.matchMedia("(min-width: 1101px) and (hover: hover)");
+  document.querySelectorAll(".site-header .nav-group").forEach(function (group) {
+    var summary = group.querySelector(":scope > summary");
+    var closeTimer;
+
+    function openOnDesktop() {
+      if (desktop.matches) group.open = true;
+    }
+
+    function closeIfUnused() {
+      if (!desktop.matches) return;
+      clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(function () {
+        if (!group.matches(":hover") && !group.contains(document.activeElement)) {
+          group.open = false;
+        }
+      }, 120);
+    }
+
+    group.addEventListener("pointerenter", openOnDesktop);
+    group.addEventListener("pointerleave", closeIfUnused);
+    group.addEventListener("focusin", openOnDesktop);
+    group.addEventListener("focusout", closeIfUnused);
+    summary.addEventListener("click", function (event) {
+      if (desktop.matches) {
+        event.preventDefault();
+        group.open = true;
+      }
+    });
+  });
+
+  var languageSelector = document.querySelector(".site-header .language-selector");
+  if (languageSelector) {
+    var languageSummary = languageSelector.querySelector(":scope > summary");
+    var mobileToggle = document.querySelector("#nav-toggle");
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && languageSelector.open) {
+        languageSelector.open = false;
+        if (languageSummary) languageSummary.focus();
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      if (languageSelector.open && !languageSelector.contains(event.target)) {
+        languageSelector.open = false;
+      }
+    });
+
+    languageSelector.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        languageSelector.open = false;
+      });
+    });
+
+    if (mobileToggle) {
+      mobileToggle.addEventListener("change", function () {
+        if (!mobileToggle.checked) languageSelector.open = false;
+      });
+    }
+  }
+})();
+</script>

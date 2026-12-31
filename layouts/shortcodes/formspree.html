@@ -79,8 +79,8 @@
   </fieldset>
   <label for="rfq-message">Project details *<textarea id="rfq-message" name="message" rows="6" required></textarea></label>
   <label for="rfq-drawing">Drawing / file reference (optional)<input id="rfq-drawing" type="text" name="drawing_reference" placeholder="e.g. file name, part number, or link"></label>
-  <p class="rfq-note"><strong>Have a drawing or technical specification?</strong> Please email your drawing, 3D model, or technical specification to <a href="mailto:hank@alumcasting.com">hank@alumcasting.com</a>. Include your company name or enquiry subject so we can match the files to your RFQ.</p>
-  <p class="rfq-note">We'll review your enquiry and get back to you as soon as possible. Your details are used only to evaluate and reply to your inquiry.</p>
+  <p class="rfq-note"><strong>Attachments:</strong> This form does not accept file uploads. Email drawings, 3D models or technical specifications to <a href="mailto:hank@alumcasting.com">hank@alumcasting.com</a> and include your company name or RFQ reference so the files can be matched to your inquiry.</p>
+  <p class="rfq-note"><strong>Inquiry data:</strong> The name, email, contact details, company, project qualification, project details and optional drawing reference you submit are used to evaluate and respond to your inquiry. This form is processed by Formspree for delivery to the AlumCasting inquiry mailbox. Do not include sensitive personal information beyond what is needed for your inquiry. Questions about the handling of your inquiry data can be sent to <a href="mailto:hank@alumcasting.com">hank@alumcasting.com</a>.</p>
   <button type="submit">Request a Quote</button>
   <p class="rfq-status" role="status" aria-live="polite"></p>
 </form>
@@ -184,8 +184,8 @@
             } catch(_){}
           }
           f.innerHTML = '<p class="rfq-note" style="font-size:1rem;color:#0d4a8e">'
-            + 'Thank you — your RFQ has been received. Reference: <strong>' + pendingId
-            + '</strong>. We will review your enquiry and get back to you as soon as possible.</p>';
+            + 'Thank you — your RFQ was accepted by the form service. Reference: <strong>' + pendingId
+            + '</strong>. Keep this reference for follow-up. If you need to send drawings or correct details, email hank@alumcasting.com.</p>';
         } else {
           fail('We could not confirm this RFQ submission. Your reference is ' + pendingId
             + '. Please retry once or email hank@alumcasting.com with your requirements.');
